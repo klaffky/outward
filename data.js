@@ -523,7 +523,7 @@ Immaculate's Bird|Humanoid|300
 Light Mender|Lich|1500
 Plague Doctor|Lich|1500
 Troglodyte Queen|Troglodyte|2500`;
-D.enemies = "Standard: Alpha Coralhorn, Alpha Tuanosaur, Ancient Dweller, Animated Skeleton (auch Miner), Arcane Elemental (Decay/Ethereal/Fire/Frost/Lightning), Armored Hyena, Armored Troglodyte, Ash Giant, Ash Giant Priest, Assassin Bug, Bandit (Archer, Captain, Defender, Lieutenant, Manhunter, Slave), Beast Golem, Blade Dancer, Blood Sorcerer, Bloody Beast, Bonded Beastmaster, Boozu, Boreo, Burning Man, Calixa's Squire, Calygrey, Coralhorn, Corruption Spirit … (Liste im Wiki ist länger).";
+D.enemies = "Normale Gegner: Alpha Coralhorn, Alpha Tuanosaur, Ancient Dweller, Animated Skeleton (auch Miner), Arcane Elemental (Decay/Ethereal/Fire/Frost/Lightning), Armored Hyena, Armored Troglodyte, Ash Giant, Ash Giant Priest, Assassin Bug, Bandit (Archer, Captain, Defender, Lieutenant, Manhunter, Slave), Beast Golem, Blade Dancer, Blood Sorcerer, Bloody Beast, Bonded Beastmaster, Boozu, Boreo, Burning Man, Calixa's Squire, Calygrey, Coralhorn, Corruption Spirit … (die Liste im Wiki ist länger).";
 
 // ---------- WISSEN ----------
 D.know = [

@@ -54,13 +54,14 @@ th{color:var(--mut);font-weight:500}
   <nav id="nav"></nav>
 </header>
 <main id="view"></main>
-<p class="foot">Daten: outward.wiki.gg (Stand 30.11.2026). Namen englisch wie im Spiel-Wiki.</p>
+<p class="foot">Daten: outward.wiki.gg (Stand 30.11.2026). Gegenstands-, Ort- und Skillnamen stehen englisch, wie im Wiki; alle Erklärungen sind deutsch.</p>
 <script src="data.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const parse=(t,n)=>t.split('\n').map(l=>l.split('|').slice(0,n));
 const FIRE=parse(D.fire,2), POT=parse(D.pot,3), ALCH=parse(D.alch,4), CRAFT=parse(D.craft,3), PACKS=parse(D.packs,4), BOSS=parse(D.bosses,3);
+const KL={Giant:'Riese',Wildlife:'Wildtier','Fire Elemental':'Feuerelementar',Ghost:'Geist',Scourge:'Geißel',Troglodyte:'Troglodyt','Living Thought':'Lebender Gedanke',Humanoid:'Humanoid'};
 const src=s=>s==='S'?'<span class="tag s">Soroboreans</span>':s==='TB'?'<span class="tag tb">Three Brothers</span>':'';
 const recipeCard=(r,q)=>`<div class="card"><h3>${esc(r[0])}${q?` <small>×${esc(q)}</small>`:''}${r[3]?src(r[3]):''}</h3><div class="mut">${esc(r[2]||r[1])}</div></div>`;
 let state={tab:'start',filter:{},q:''};
@@ -148,7 +149,7 @@ rucksack(){
   return `<div class="card mut">${esc(D.packNote)}</div><table><tr><th>Rucksack</th><th>Platz</th><th>Gew.</th><th>Effekt</th></tr>${PACKS.map(p=>`<tr><td>${esc(p[0])}</td><td>${p[1]}</td><td>${p[2]}</td><td>${esc(p[3])}</td></tr>`).join('')}</table>`;
 },
 bosse(){
-  return `<div class="card mut">Alle Bosse sind optional. Meist in Unknown Arenas; Light Mender (Spire of Light) und Plague Doctor (Dark Ziggurat) einmalig.</div><table><tr><th>Boss</th><th>Klasse</th><th>HP</th></tr>${BOSS.map(b=>`<tr><td>${esc(b[0])}</td><td>${esc(b[1])}</td><td>${b[2]}</td></tr>`).join('')}</table><h2>Gegner</h2><div class="card mut">${esc(D.enemies)}</div>`;
+  return `<div class="card mut">Alle Bosse sind optional. Meist in Unknown Arenas; Light Mender (Spire of Light) und Plague Doctor (Dark Ziggurat) einmalig.</div><table><tr><th>Boss</th><th>Klasse</th><th>HP</th></tr>${BOSS.map(b=>`<tr><td>${esc(b[0])}</td><td>${esc(KL[b[1]]||b[1])}</td><td>${b[2]}</td></tr>`).join('')}</table><h2>Gegner</h2><div class="card mut">${esc(D.enemies)}</div>`;
 },
 wissen(){
   return D.know.map(k=>`<details open><summary>${esc(k[0])}</summary><div><ul>${k[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>`).join('');
