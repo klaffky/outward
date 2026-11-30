@@ -79,10 +79,9 @@ const MAPS=[
  ['Reise Enmerkar Forest → Abrassar',['Tex_men_longTravel_BergLevant.png'],'Enmerkar_Forest']
 ];
 const TOWNLINK={Cierzo:'Cierzo',Berg:'Berg',Levant:'Levant',Monsoon:'Monsoon','Harmattan (DLC)':'Harmattan','New Sirocco (DLC)':'New_Sirocco'};
-function mapErr(img){const l=JSON.parse(img.dataset.alt||'[]');if(l.length){img.src=l.shift();img.dataset.alt=JSON.stringify(l)}else{img.outerHTML='<div class="mut">Bild konnte nicht geladen werden – bitte den Link darunter öffnen.</div>'}}
 function mapCards(){
-  return MAPS.map(m=>{const urls=m[1].map(f=>W+'/images/'+encodeURI(f));const rest=JSON.stringify(urls.slice(1)).replace(/"/g,'&quot;');
-  return `<div class="card"><h3>${esc(m[0])}</h3><a href="${urls[0]}" target="_blank" rel="noopener"><img loading="lazy" src="${urls[0]}" data-alt="${rest}" onerror="mapErr(this)" style="width:100%;border-radius:8px;margin:6px 0;background:#000"></a><div class="mut"><a style="color:var(--acc2)" href="${W}/wiki/File:${encodeURI(m[1][0])}" target="_blank" rel="noopener">Bild im Wiki</a> · <a style="color:var(--acc2)" href="${W}/wiki/${m[2]}" target="_blank" rel="noopener">Ortsseite im Wiki</a></div></div>`}).join('');
+  const btn='display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid var(--acc2);color:var(--acc2);text-decoration:none;font-size:14px;margin:6px 8px 0 0';
+  return MAPS.map(m=>`<div class="card"><h3>${esc(m[0])}</h3><a style="${btn}" href="${W}/wiki/File:${encodeURI(m[1][0])}" target="_blank" rel="noopener">🗺️ Karte öffnen</a><a style="${btn};color:var(--mut);border-color:var(--line)" href="${W}/wiki/${m[2]}" target="_blank" rel="noopener">Ortsseite</a></div>`).join('');
 }
 let state={tab:'start',filter:{},q:''};
 
@@ -148,7 +147,7 @@ basteln(){
 },
 orte(){
   const t=state.filter.o||Object.keys(D.towns)[0];
-  let h=`<h2>Karten</h2><div class="card mut">Die Karten kommen direkt vom Outward-Wiki (Internet nötig). Tippe ein Bild, um es in voller Größe zu öffnen.</div>`+mapCards()+`<h2>Regionen</h2><table><tr><th>Region</th><th>Stadt</th><th>Info</th></tr>${D.regions.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table>`;
+  let h=`<h2>Karten</h2><div class="card mut">Die Karten öffnen sich im Outward-Wiki (Internet nötig). Dort kannst du sie vergrößern und speichern.</div>`+mapCards()+`<h2>Regionen</h2><table><tr><th>Region</th><th>Stadt</th><th>Info</th></tr>${D.regions.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table>`;
   h+=`<h2>Städte</h2>`+chips('o',Object.keys(D.towns));
   const c=D.towns[t],L={merchants:'Händler',smith:'Schmied',teachers:'Lehrer',trainers:'Trainer',inn:'Gasthaus',house:'Haus / Lager',quests:'Quests',poi:'Besonderes'};
   h+=`<div class="card"><h3>${esc(t)} <small>${esc(c.region)}</small></h3><div class="mut"><a style="color:var(--acc2)" href="${W}/wiki/${TOWNLINK[t]}" target="_blank" rel="noopener">Stadtseite mit Karte im Wiki</a></div>${Object.keys(L).map(k=>`<div class="row"><b>${L[k]}</b><div class="mut">${esc(c[k])}</div></div>`).join('')}</div>`;
