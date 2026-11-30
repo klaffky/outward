@@ -64,6 +64,26 @@ const FIRE=parse(D.fire,2), POT=parse(D.pot,3), ALCH=parse(D.alch,4), CRAFT=pars
 const KL={Giant:'Riese',Wildlife:'Wildtier','Fire Elemental':'Feuerelementar',Ghost:'Geist',Scourge:'Geißel',Troglodyte:'Troglodyt','Living Thought':'Lebender Gedanke',Humanoid:'Humanoid'};
 const src=s=>s==='S'?'<span class="tag s">Soroboreans</span>':s==='TB'?'<span class="tag tb">Three Brothers</span>':'';
 const recipeCard=(r,q)=>`<div class="card"><h3>${esc(r[0])}${q?` <small>×${esc(q)}</small>`:''}${r[3]?src(r[3]):''}</h3><div class="mut">${esc(r[2]||r[1])}</div></div>`;
+const W='https://outward.wiki.gg';
+const MAPS=[
+ ['Weltkarte Aurai (Original-Spielkarte)',['Locations.jpg'],'Locations'],
+ ['Chersonese (Cierzo)',['NewChersoneseMap.png'],'Chersonese'],
+ ['Enmerkar Forest (Berg)',['NewEnmerkar_ForestMap.png','NewEnmerkarMap.png'],'Enmerkar_Forest'],
+ ['Abrassar (Levant)',['NewAbrassarMap.png'],'Abrassar'],
+ ['Hallowed Marsh (Monsoon)',['NewHallowed_MarshMap.png','NewHallowed MarshMap.png'],'Hallowed_Marsh'],
+ ['Antique Plateau (Harmattan, DLC)',['NewAntique_PlateauMap.png'],'Antique_Plateau'],
+ ['Caldera (New Sirocco, DLC)',['NewCalderaMap.png'],'Caldera'],
+ ['Reise Chersonese → Enmerkar Forest',['Tex_men_longTravel_CierzoBerg.png'],'Chersonese'],
+ ['Reise Chersonese → Hallowed Marsh',['Tex_men_longTravel_CierzoMonsoon.png'],'Chersonese'],
+ ['Reise Enmerkar Forest → Hallowed Marsh',['Tex_men_longTravel_BergMonsoon.png'],'Enmerkar_Forest'],
+ ['Reise Enmerkar Forest → Abrassar',['Tex_men_longTravel_BergLevant.png'],'Enmerkar_Forest']
+];
+const TOWNLINK={Cierzo:'Cierzo',Berg:'Berg',Levant:'Levant',Monsoon:'Monsoon','Harmattan (DLC)':'Harmattan','New Sirocco (DLC)':'New_Sirocco'};
+function mapErr(img){const l=JSON.parse(img.dataset.alt||'[]');if(l.length){img.src=l.shift();img.dataset.alt=JSON.stringify(l)}else{img.outerHTML='<div class="mut">Bild konnte nicht geladen werden – bitte den Link darunter öffnen.</div>'}}
+function mapCards(){
+  return MAPS.map(m=>{const urls=m[1].map(f=>W+'/images/'+encodeURI(f));const rest=JSON.stringify(urls.slice(1)).replace(/"/g,'&quot;');
+  return `<div class="card"><h3>${esc(m[0])}</h3><a href="${urls[0]}" target="_blank" rel="noopener"><img loading="lazy" src="${urls[0]}" data-alt="${rest}" onerror="mapErr(this)" style="width:100%;border-radius:8px;margin:6px 0;background:#000"></a><div class="mut"><a style="color:var(--acc2)" href="${W}/wiki/File:${encodeURI(m[1][0])}" target="_blank" rel="noopener">Bild im Wiki</a> · <a style="color:var(--acc2)" href="${W}/wiki/${m[2]}" target="_blank" rel="noopener">Ortsseite im Wiki</a></div></div>`}).join('');
+}
 let state={tab:'start',filter:{},q:''};
 
 const TABS=[
@@ -128,10 +148,10 @@ basteln(){
 },
 orte(){
   const t=state.filter.o||Object.keys(D.towns)[0];
-  let h=`<h2>Regionen</h2><table><tr><th>Region</th><th>Stadt</th><th>Info</th></tr>${D.regions.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table>`;
+  let h=`<h2>Karten</h2><div class="card mut">Die Karten kommen direkt vom Outward-Wiki (Internet nötig). Tippe ein Bild, um es in voller Größe zu öffnen.</div>`+mapCards()+`<h2>Regionen</h2><table><tr><th>Region</th><th>Stadt</th><th>Info</th></tr>${D.regions.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table>`;
   h+=`<h2>Städte</h2>`+chips('o',Object.keys(D.towns));
   const c=D.towns[t],L={merchants:'Händler',smith:'Schmied',teachers:'Lehrer',trainers:'Trainer',inn:'Gasthaus',house:'Haus / Lager',quests:'Quests',poi:'Besonderes'};
-  h+=`<div class="card"><h3>${esc(t)} <small>${esc(c.region)}</small></h3>${Object.keys(L).map(k=>`<div class="row"><b>${L[k]}</b><div class="mut">${esc(c[k])}</div></div>`).join('')}</div>`;
+  h+=`<div class="card"><h3>${esc(t)} <small>${esc(c.region)}</small></h3><div class="mut"><a style="color:var(--acc2)" href="${W}/wiki/${TOWNLINK[t]}" target="_blank" rel="noopener">Stadtseite mit Karte im Wiki</a></div>${Object.keys(L).map(k=>`<div class="row"><b>${L[k]}</b><div class="mut">${esc(c[k])}</div></div>`).join('')}</div>`;
   h+=`<h2>Orte in Chersonese</h2>`+D.places.map(p=>`<div class="card"><h3>${esc(p[0])}</h3><div class="mut">${esc(p[2])}</div></div>`).join('');
   return h;
 },
@@ -161,7 +181,7 @@ function search(q){
   FIRE.forEach(r=>add('Kochen',r[0],r[1],'kochen'));POT.forEach(r=>add('Kochen',r[0],r[2],'kochen'));
   ALCH.forEach(r=>add('Alchemie',r[0],r[2],'alchemie'));CRAFT.forEach(r=>add('Basteln',r[0],r[2],'basteln'));
   for(const t in D.towns){const c=D.towns[t];add('Ort',t,Object.values(c).join(' · '),'orte')}
-  D.places.forEach(p=>add('Ort',p[0],p[2],'orte'));
+  D.places.forEach(p=>add('Ort',p[0],p[2],'orte'));MAPS.forEach(m=>add('Karte',m[0],'Karte','orte'));
   for(const g in D.quests)D.quests[g].forEach(x=>add('Quest',x[0],x[1],'quests'));
   D.trainerSkills.forEach(t=>add('Skill',t[1],t[0]+' · '+t[2],'skills'));D.trees.forEach(t=>add('Skill',t[0],t[1]+' · '+t[2],'skills'));
   PACKS.forEach(p=>add('Rucksack',p[0],p[3],'rucksack'));BOSS.forEach(b=>add('Boss',b[0],b[1],'bosse'));
