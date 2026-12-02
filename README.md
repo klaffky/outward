@@ -3,7 +3,7 @@
 Eine mobile Web-App: Runen-Rechner und Training, Rezepte (Kochen, Alchemie, Basteln), Karten, Städte, Quests, Skills, Bosse und Checkliste, alles in einer Navigation.
 
 - `index.html`, `style.css`, `app.js` – die App
-- `img/` – Kartenbilder der vier Regionen (Chersonese, Hallowed Marsh, Enmerkar Forest, Abrassar), Quelle: Outward-Community auf Reddit, Spielkarten © Nine Dots Studio
+- `img/` – Kartenbilder der sechs Regionen (Chersonese, Enmerkar Forest, Hallowed Marsh, Abrassar, Harmattan, Caldera), Quelle: Community-Karte "all-in-one" (6noe-aio-1.0), Spielkarten © Nine Dots Studio
 - `data.js` – Daten (Quelle: outward.wiki.gg, Stand 30.11.2026)
 - `de.js` – deutsche Spielnamen (Quelle: Steam-Guide „[Ger] Crafting-Guide“). Namen ohne Eintrag bleiben englisch und sind in der App gestrichelt unterstrichen. Ergänzen: `"Englisch": "Deutsch"` in `de.js` hinzufügen.
 

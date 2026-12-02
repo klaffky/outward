@@ -122,27 +122,39 @@ var fp = function (f) { return W + '/wiki/Special:FilePath/' + encodeURIComponen
 /* ---------- Eigene Karte (Bilder: Outward-Community auf Reddit, Spielkarten von Nine Dots) ---------- */
 var REG = [
   { k: 'chersonese', n: 'Chersonese', img: 'img/chersonese.jpg', mk: [
-    ['Cierzo', 'city', 7.9, 28.1, 'Cierzo'], ['Conflux Mountain', 'poi', 45.2, 56.5], ['Vigil Pylon', 'pylon', 86.2, 62.3], ['Fort', 'poi', 65.9, 35.1],
-    ['Bandit Camp', 'poi', 40.0, 8.8], ['Ancient Ruins', 'poi', 57.4, 8.5], ['Cabal of Wind Tower', 'poi', 88.0, 17.5], ['Bandit Camp', 'poi', 62.4, 69.6],
-    ['Vendavel Fortress', 'poi', 26.8, 82.8], ['Ancient Ruins', 'poi', 49.0, 91.4],
-    ['Nach Hallowed Marsh', 'exit', 93.7, 47.2, 'marsh'], ['Nach Enmerkar Forest', 'exit', 93.7, 74.1, 'enmerkar'] ] },
-  { k: 'marsh', n: 'Hallowed Marsh', img: 'img/hallowed-marsh.jpg', mk: [
-    ['Monsoon', 'city', 47.4, 8.4, 'Monsoon'], ['Vigil Pylon', 'pylon', 56.8, 11.8], ["Giants' Village", 'city', 82.9, 24.6], ['Old Windmill', 'poi', 36.9, 19.6],
-    ['Huge Tree', 'poi', 19.7, 33.7], ['Huge Tree', 'poi', 52.7, 40.0], ["Giants' Ruins", 'poi', 79.2, 42.6], ['Dark Ziggurat', 'poi', 14.6, 53.5],
-    ['Ancient Ruins', 'poi', 38.3, 61.7], ['Ziggurat Passage', 'poi', 83.9, 56.8], ['Cabal of Wind Tower', 'poi', 22.5, 74.7], ['Abandoned Ziggurat', 'poi', 40.6, 72.3],
-    ['Jade Quarry', 'poi', 32.1, 85.9], ['Spire of Light', 'poi', 75.6, 84.5],
-    ['Nach Enmerkar Forest', 'exit', 93.0, 74.7, 'enmerkar'], ['Nach Chersonese', 'exit', 12.7, 87.7, 'chersonese'] ] },
+    ['Cierzo', 'city', 8.8, 27.9, 'Cierzo'], ["Bandit Camp (Montcalm Clan Fort)", 'poi', 40.0, 9.3], ['Ancient Ruins (Corrupted Tombs)', 'poi', 58.4, 8.2], ["Mansion's Cellar", 'poi', 85.8, 5.6],
+    ["Cabal of Wind Tower (Hermit's House)", 'poi', 87.4, 17.2], ['Blister Burrow', 'poi', 16.9, 13.2], ['Fort (Ghost Pass)', 'poi', 66.0, 35.2], ['Hyena Burrow', 'poi', 21.6, 46.2],
+    ['Starfish Cave', 'poi', 8.2, 51.6], ['Conflux Mountain', 'poi', 44.7, 54.9], ['Trog Infiltration', 'poi', 20.9, 70.2], ["Bandit Camp (Bandits' Prison)", 'poi', 63.3, 69.3],
+    ['Vigil Pylon', 'pylon', 86.3, 62.5], ['Voltaic Hatchery', 'poi', 77.7, 81.1], ['Vendavel Fortress', 'poi', 26.5, 82.6], ["Ancient Ruins (Pirates' Hideout)", 'poi', 49.1, 91.2],
+    ['Nach Hallowed Marsh', 'exit', 92.6, 47.2, 'marsh'], ['Nach Enmerkar Forest', 'exit', 92.1, 74.0, 'enmerkar'] ] },
   { k: 'enmerkar', n: 'Enmerkar Forest', img: 'img/enmerkar-forest.jpg', mk: [
-    ['Berg', 'city', 62.3, 29.7, 'Berg'], ['Fort', 'poi', 43.4, 13.7], ['Lonely Tower', 'poi', 22.3, 22.1], ['Old Windmill', 'poi', 36.8, 22.1], ['Lonely Tower', 'poi', 13.1, 33.0],
-    ['Face of the Ancients', 'poi', 72.8, 14.9], ['Abandoned Docks', 'poi', 53.0, 39.5], ['Ruined Settlement', 'poi', 31.5, 50.8], ['Ruined Settlement', 'poi', 58.4, 51.8],
-    ['Vigil Pylon', 'pylon', 80.5, 55.8], ['Cabal of Wind Temple', 'poi', 28.5, 65.0], ['Colossal Hive', 'poi', 76.1, 70.4], ['Ruined Settlement', 'poi', 59.6, 73.9],
-    ['Old Windmill', 'poi', 28.0, 80.3], ['Huge Burning Tree', 'poi', 54.0, 80.8], ['Colossal Hive', 'poi', 85.2, 81.9], ['Ruined Settlement', 'poi', 69.7, 85.0], ['Bandit Camp', 'poi', 47.7, 90.2],
-    ['Nach Chersonese', 'exit', 16.4, 7.7, 'chersonese'], ['Nach Hallowed Marsh', 'exit', 71.5, 7.7, 'marsh'], ['Nach Abrassar', 'exit', 93.0, 41.7, 'abrassar'] ] },
+    ['Berg', 'city', 62.1, 29.8, 'Berg'], ["Fort (Ancestor's Resting Place)", 'poi', 43.5, 14.0], ['Lonely Tower (Dolmen Crypt)', 'poi', 22.6, 21.6], ['Face of the Ancients', 'poi', 73.5, 11.9],
+    ['Abandoned Docks', 'poi', 52.6, 39.1], ["Worn Hunter's Cabin", 'poi', 14.0, 32.6], ['Vigil Pylon', 'pylon', 80.5, 55.6], ['Cabal of Wind Temple', 'poi', 29.1, 64.9],
+    ["Royal Manticore's Lair", 'poi', 13.8, 71.6], ['Forest Hives', 'poi', 76.3, 70.7], ["Old Hunter's Cabin", 'poi', 59.5, 73.5], ['Burning Tree', 'poi', 54.4, 80.7],
+    ['Forest Hives (Exterior)', 'poi', 86.0, 82.3], ['Bandit Camp (Burnt Outpost)', 'poi', 48.4, 90.2],
+    ['Nach Chersonese', 'exit', 15.6, 4.2, 'chersonese'], ['Nach Hallowed Marsh', 'exit', 71.2, 5.8, 'marsh'], ['Nach Abrassar', 'exit', 95.8, 43.5, 'abrassar'] ] },
+  { k: 'marsh', n: 'Hallowed Marsh', img: 'img/hallowed-marsh.jpg', mk: [
+    ['Monsoon', 'city', 48.2, 8.4, 'Monsoon'], ['Vigil Pylon', 'pylon', 57.2, 11.9], ["Giants' Village", 'city', 84.2, 24.4], ['Old Windmill (Abandoned Shed)', 'poi', 37.7, 18.4],
+    ['Huge Tree (Dead Roots)', 'poi', 20.7, 32.7], ['Huge Tree (Reptilian Lair)', 'poi', 53.2, 39.1], ["Giants' Ruins (Under Island)", 'poi', 79.5, 41.4], ['Dark Ziggurat', 'poi', 14.9, 53.0],
+    ['Ancient Ruins (Flooded Cellar)', 'poi', 38.6, 60.3], ['Ziggurat Passage', 'poi', 84.7, 56.0], ['Cabal of Wind Tower', 'poi', 22.8, 73.0], ['Abandoned Ziggurat', 'poi', 40.7, 70.0],
+    ['Jade Quarry', 'poi', 32.4, 84.5], ['Spire of Light', 'poi', 75.2, 81.9],
+    ['Nach Enmerkar Forest', 'exit', 94.0, 70.9, 'enmerkar'], ['Nach Chersonese', 'exit', 12.6, 85.4, 'chersonese'] ] },
   { k: 'abrassar', n: 'Abrassar', img: 'img/abrassar.jpg', mk: [
-    ['Levant', 'city', 80.1, 57.4, 'Levant'], ['Vigil Pylon', 'pylon', 8.2, 27.9], ['Ruins of Old Levant', 'poi', 16.9, 30.7], ['Abandoned Docks', 'poi', 37.9, 22.7],
-    ['Cabal of Wind Tower', 'poi', 52.2, 24.5], ['Fort', 'poi', 77.7, 30.2], ['Parched Shipwrecks', 'poi', 45.7, 32.1], ['The Walled Garden', 'poi', 59.0, 37.3],
-    ['Stone Titan Caves', 'poi', 33.0, 43.5], ["Nomad's Oasis", 'poi', 17.5, 74.0], ['Ancient Ruins', 'poi', 60.7, 72.6], ['Colossal Hive', 'poi', 47.3, 84.0],
-    ['Sand Rose Cave', 'poi', 82.9, 82.9], ['Nach Enmerkar Forest', 'exit', 17.1, 86.0, 'enmerkar'] ] }
+    ['Levant', 'city', 80.0, 58.1, 'Levant'], ["Vigil Pylon (Corsairs' Headquarters)", 'pylon', 8.4, 27.9], ['Ruins of Old Levant', 'poi', 17.2, 30.2], ["Abandoned Docks (Dock's Storage)", 'poi', 37.7, 22.3],
+    ['Cabal of Wind Tower (Cabal of Wind Outpost)', 'poi', 52.1, 23.3], ['Fort (Electric Lab)', 'poi', 78.1, 30.0], ['Parched Shipwrecks', 'poi', 45.6, 31.4], ['The Walled Garden', 'poi', 59.3, 37.2],
+    ['Stone Titan Caves', 'poi', 33.0, 43.0], ["Nomad's Oasis", 'poi', 17.5, 74.0], ['Ancient Ruins (Ruined Outpost)', 'poi', 61.2, 72.4], ['Hive Prison', 'poi', 46.0, 73.5],
+    ['Colossal Hive (Ancient Hive)', 'poi', 47.0, 84.8], ['Sand Rose Cave', 'poi', 83.3, 83.1], ['Nach Enmerkar Forest', 'exit', 17.0, 86.0, 'enmerkar'] ] },
+  { k: 'harmattan', n: 'Harmattan (DLC)', img: 'img/harmattan.jpg', mk: [
+    ['Harmattan City', 'city', 51.6, 24.0, 'Harmattan (DLC)'], ['Vigil Pylon (Crumbling Loading Docks)', 'pylon', 49.1, 85.4], ['Ancient Bunker (Abandoned Living Quarters)', 'poi', 9.8, 8.6],
+    ['Duvernay Plaza', 'poi', 12.1, 30.2], ['Kazite Bandit Camp', 'poi', 17.5, 45.4], ['Ancient Graveyard', 'poi', 33.0, 42.3], ['Downtown Clock', 'poi', 51.8, 49.3],
+    ['Ruined Hippodrome (Ancient Foundry)', 'poi', 68.8, 30.2], ['Fourwinds Manor', 'poi', 90.7, 25.9], ['Isolated Windmill', 'poi', 92.1, 14.0], ["Old Theatre's Bridge", 'poi', 84.2, 45.4],
+    ['Cabal of Winds Temple', 'poi', 77.2, 63.3], ['Wolfgang Mercenary Camp', 'poi', 6.5, 61.4], ['Abandoned Fortress (Compromised Mana Transfer Station)', 'poi', 19.8, 76.7],
+    ['Sealed Warehouse (Ruined Warehouse)', 'poi', 45.3, 57.9], ['Troglodyte Warren', 'poi', 92.4, 80.2], ['Ancient Turbine', 'poi', 87.9, 95.3], ['Blood Mage Hideout', 'poi', 14.0, 92.1] ] },
+  { k: 'caldera', n: 'Caldera (DLC)', img: 'img/caldera.jpg', mk: [
+    ['New Sirocco', 'city', 86.0, 63.3, 'New Sirocco (DLC)'], ['Old Sirocco', 'poi', 68.8, 89.3], ['Vigil Pylon (Oily Cavern)', 'pylon', 89.1, 35.8], ["Silkworm's Refuge (Giants' Colony)", 'poi', 39.1, 9.8],
+    ['Sulphuric Chimneys (Sulphuric Caverns)', 'poi', 46.8, 23.3], ['Smouldering Crater (Scarlet Sanctuary)', 'poi', 45.8, 36.1], ['Oil Refinery', 'poi', 68.4, 19.1], ['Refinery Outflow Pipe', 'poi', 83.4, 25.9],
+    ["Myrmitaur's Hives (Myrmitaur's Haven)", 'poi', 23.5, 40.9], ['Cabal of Winds Pillar', 'poi', 24.7, 55.8], ['Ruined Village', 'poi', 46.0, 56.7], ['Calygrey Isle (Calygrey Colosseum)', 'poi', 16.9, 74.0],
+    ['The Grotto of Chalcedony', 'poi', 71.2, 70.7], ['Nach Enmerkar Forest', 'exit', 56.9, 3.7, 'enmerkar'] ] }
 ];
 var PINK = 'outward-pins-v1';
 var PINS = load(PINK, {});
@@ -335,8 +347,28 @@ function mapView() {
   h += '<div class="card" id="mapinfo">' + mapInfo() + '</div>';
   h += '<div class="chips"><button class="chip" data-act="pinexp" aria-pressed="false">Pins kopieren</button><button class="chip" data-act="pinimp" aria-pressed="' + ST.imp + '">Pins einfügen</button></div>';
   if (ST.imp) h += '<textarea id="pinimpt" class="field" rows="3" placeholder="Kopierten Pin-Text hier einfügen"></textarea><button class="btn gold" data-act="pinimpgo">Übernehmen</button>';
-  h += '<div class="note">Zwei Finger zum Zoomen, ein Finger zum Verschieben. Die Karte ist ein Foto mit niedriger Auflösung, bei starkem Zoom wird sie unscharf. Orte und Beschriftungen sind englisch, wie im Bild. Die Pins sind nur auf diesem Gerät gespeichert. Kartenbild: Outward-Community (Reddit), Spielkarten © Nine Dots Studio.</div>';
+  h += legendHtml();
+  h += '<div class="note">Zwei Finger zum Zoomen, ein Finger zum Verschieben. Die bunten Symbole sind Teil des Kartenbildes, erklärt in der Legende oben. Die goldenen Ringe sind meine tippbaren Marker. Beschriftungen im Bild sind englisch. Die Pins sind nur auf diesem Gerät gespeichert. Kartenbild: Community-Karte „all-in-one“ (Datei 6noe-aio-1.0), Spielkarten © Nine Dots Studio.</div>';
   return h;
+}
+
+var LEG = [
+  ['dia y', 'Leiche, Müllhaufen, hohler Baumstamm, kaputtes Zelt'],
+  ['dia m', 'Fettfarn, Palladiumschrott'],
+  ['sq g', 'Truhe, Versteck, Vorratslager'],
+  ['sq r', 'Verzierte Truhe'],
+  ['circ b', 'Schmetterlinge'],
+  ['tri r', 'Eingang'],
+  ['pent p', 'Blutaltar'],
+  ['pent g', 'Altar der Windkabale'],
+  ['pent r', 'Quest: Altar der Arkanen Maschine'],
+  ['pent b', 'Quest: Seltsame Erscheinungen'],
+  ['dia big c', 'Zufälliger Ort: Soroborean-Karawanenführer (türkis, grün, pink)'],
+  ['dia big o', 'Zufälliger Ort: Quest „Verlorener Händler“ (orange)'],
+  ['dia sm bl', 'Zufälliger Ort: nicht identifizierte Proben (häufig, kleine blaue Raute)']
+];
+function legendHtml() {
+  return '<details class="legend" open><summary>Legende der Kartensymbole</summary><div>' + LEG.map(function (l) { return '<div class="lg"><span class="sy ' + l[0] + '"></span><span>' + esc(l[1]) + '</span></div>'; }).join('') + '<div class="mut" style="margin-top:8px;font-size:12px">Die deutschen Bezeichnungen sind meine Übersetzung der englischen Legende, nicht die Namen aus dem Spiel.</div></div></details>';
 }
 function mapInfo() {
   var R = regOf(ST.mreg);
@@ -359,7 +391,7 @@ function mapInfo() {
       Object.keys(L).forEach(function (k) { if (t[k]) out += '<div class="row"><b>' + L[k] + '</b><div class="mut">' + esc(t[k]) + '</div></div>'; });
       return out + '<div class="links"><a href="#" data-act="go" data-t="welt" data-s="2">Alle Stadt-Infos</a></div>';
     }
-    var pl = D.places.filter(function (x) { return x[0] === m[0]; })[0];
+    var pl = D.places.filter(function (x) { return m[0].indexOf(x[0]) >= 0; })[0];
     return out + '<div class="sub">' + (pl ? esc(pl[2]) : 'Keine Details in der App. Eigene Notiz? Setze einen Pin daneben.') + '</div>';
   }
   return '<span class="mut">Tippe auf einen Marker für Infos. Mit „+ Pin setzen“ markierst du eigene Fundorte.</span>';
