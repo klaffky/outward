@@ -163,12 +163,63 @@ var VIEW = {};
 var TYPEL = { city: 'Stadt', pylon: 'Vigil Pylon', poi: 'Ort', exit: 'Ausgang' };
 var regOf = function (k) { return REG.filter(function (r) { return r.k === k; })[0]; };
 
+
+/* ---------- Missionen: Fortschritt ---------- */
+var MQK = 'outward-missionen-v1';
+var MQ = load(MQK, {});
+var MQS = [
+  { id: 'pro', t: 'Prolog', sub: 'Der Anfang, am Ende wählst du die Fraktion.', items: [
+    ['Castaway', 'Start'], ['Call to Adventure', 'Start'], ['Looking to the Future', 'Fraktionswahl'] ] },
+  { id: 'bcc', t: 'Blue Chamber: Hauptreihe', sub: 'Reihenfolge laut Wiki: Mixed Legacies, Ash Giants, Whispering Bones, Ancestral Peacemaker.', items: [
+    ['Mixed Legacies', 'Blue Chamber. Bei „Attack on Berg“ ist Blood Under The Sun freigeschaltet.'], ['Ash Giants', 'Zeitlimit: 30 Tage ab dem Gespräch mit Cyr'], ['Whispering Bones', 'Blue Chamber'], ['Ancestral Peacemaker', 'Blue Chamber, Abschluss der Reihe'] ] },
+  { id: 'par', t: 'Parallele Quests', sub: 'Laufen neben der Hauptreihe.', items: [
+    ['Vendavel Quest', 'Zeitlimit: 40 Tage ab Fraktionsbeitritt, nirgends sichtbar. Auch ohne Fraktion lösbar.'], ['Blood Under The Sun', 'Optional. 40 Tage. Startet im Gasthaus. Scheitert, wenn du die dritte Fraktionsquest beginnst, bevor sie fertig ist.'] ] },
+  { id: 's1', t: 'Nebenquests früh', sub: 'Cierzo und Umgebung. Grobe Einteilung von mir, nicht offiziell.', items: [
+    ['Need: Cierzo Ceviche', 'Arago'], ["Helen's Fungus", 'Helen Turnbull'], ['Alchemy: Crystal Powder', 'Helmi'], ['Acquire Mana', ''], ['Craft: Blue Sand Armor', 'Loud-Hammer'],
+    ['Ledger to Berg / Cierzo / Levant / Monsoon', 'Händler, unterwegs mitnehmen'], ['Treasure Hunt', ''], ['Skulls for Cremeuh', ''], ['Barrel Man', ''] ] },
+  { id: 's2', t: 'Nebenquests mittendrin', sub: 'Berg, Monsoon, Levant. Grobe Einteilung von mir, nicht offiziell.', items: [
+    ['Alchemy: Cold Stone', 'Vay'], ['Silver for the Slums', 'Levant'], ['A Myriad of Bones', ''], ['Arcane Machine', ''], ['Strange Apparitions', ''], ['Red Idol', ''],
+    ['William of the Wisp', ''], ['Lost Merchant', 'Zeitlimit'], ['Purify The Water', 'Etios, Zeitlimit'], ['Need: Manticore Tail', ''], ['Need: Shark Cartilage', ''], ['Need: Beast Golem Scraps', ''] ] },
+  { id: 's3', t: 'Nebenquests spät', sub: 'Rüstungen und Liche. Grobe Einteilung von mir, nicht offiziell.', items: [
+    ['Craft: Palladium Armor', 'Vyzyrinthrix'], ['Craft: Copal & Petrified Armor', 'Quikiza'], ['Craft: Tsar & Tenebrous Armor', 'Master-Smith Tokuga'], ['Beware the Jade Lich', ''], ['Beware the Gold Lich', ''] ] },
+  { id: 'dlc1', t: 'DLC Soroboreans: Nebenquests', dlc: 1, sub: 'Harmattan.', items: [
+    ["A Scholar's Ransom", ''], ['Bloody Business', ''], ['Craft: Antique Garb Armor', 'Howard Brock'], ['Need: Angel Food Cake', ''], ['Need: Fire Elemental Particles', ''], ['Need: Manaheart Bass', ''], ['Need: Tourmaline', ''], ['Need: Shield Golem Scrap', ''] ] },
+  { id: 'dlc2', t: 'DLC Three Brothers: Sirocco', dlc: 1, sub: 'Erst nach der Fraktionsreihe, die Quests hängen aneinander.', items: [
+    ['A Fallen City', 'Start in New Sirocco'], ['From the Ashes', ''], ['Stealing Fire', ''], ['Liberate the Sun', ''], ['Vengeful Ouroboros', ''] ] }
+];
+var mqId = function (sec, n) { return sec.id + '-' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-'); };
+function mqStats() {
+  var tot = 0, done = 0;
+  MQS.forEach(function (sec) { if (sec.dlc && !ST.mqdlc) return; sec.items.forEach(function (it) { tot++; if (MQ[mqId(sec, it[0])]) done++; }); });
+  return { tot: tot, done: done, pct: tot ? Math.round(done / tot * 100) : 0 };
+}
+function mqView() {
+  var st = mqStats();
+  var h = '<div class="card"><div class="prog"><span><b>' + st.done + '</b> von ' + st.tot + ' Missionen</span><b>' + st.pct + ' %</b></div><div class="bar"><i style="width:' + st.pct + '%"></i></div></div>';
+  h += '<div class="chips"><button class="chip" data-act="mqt" data-v="mqdlc" aria-pressed="' + ST.mqdlc + '">DLC mitzählen</button><button class="chip" data-act="mqt" data-v="mqopen" aria-pressed="' + ST.mqopen + '">Nur offene</button></div>';
+  MQS.forEach(function (sec) {
+    if (sec.dlc && !ST.mqdlc) return;
+    var n = 0; sec.items.forEach(function (it) { if (MQ[mqId(sec, it[0])]) n++; });
+    var pct = Math.round(n / sec.items.length * 100);
+    var rows = '';
+    sec.items.forEach(function (it) {
+      var id = mqId(sec, it[0]), on = !!MQ[id];
+      if (ST.mqopen && on) return;
+      rows += '<label class="chk"><input type="checkbox" data-mq="' + id + '"' + (on ? ' checked' : '') + '><span class="t">' + esc(it[0]) + (it[1] ? '<small>' + esc(it[1]) + '</small>' : '') + '</span></label>';
+    });
+    h += '<h2>' + esc(sec.t) + ' <span class="mut" style="font:400 13px system-ui">' + n + '/' + sec.items.length + ' · ' + pct + ' %</span></h2>';
+    h += '<div class="card"><div class="mut" style="margin-bottom:6px">' + esc(sec.sub) + '</div><div class="bar" style="margin:0 0 6px"><i style="width:' + pct + '%"></i></div>' + (rows || '<div class="mut" style="padding:8px 0">Alles erledigt.</div>') + '</div>';
+  });
+  h += '<div class="note">Die Namen stehen englisch, wie im Wiki. Ich kenne die deutschen Questnamen aus der PS5-Fassung nicht. Die Reihenfolge der Hauptreihe stammt aus dem Wiki. Die Nebenquests sind von mir nach Gebieten sortiert, weil es dafür keine feste Reihenfolge gibt.</div>';
+  return h;
+}
+
 /* ---------- Zustand ---------- */
 var TABS = [
   { k: 'start', l: 'Start', subs: [] },
   { k: 'runen', l: 'Runen', subs: ['Zauber', 'Training', 'Skills', 'Regeln'] },
   { k: 'rezepte', l: 'Rezepte', subs: ['Kochen', 'Alchemie', 'Basteln'] },
-  { k: 'welt', l: 'Welt', subs: ['Karte', 'Wiki-Bilder', 'Städte', 'Quests'] },
+  { k: 'welt', l: 'Welt', subs: ['Karte', 'Wiki-Bilder', 'Städte', 'Missionen'] },
   { k: 'mehr', l: 'Mehr', subs: ['Checkliste', 'Skills', 'Rucksäcke', 'Bosse', 'Wissen'] }
 ];
 var ICON = {
@@ -178,7 +229,7 @@ var ICON = {
   welt: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
   mehr: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'
 };
-var ST = { mreg: 'chersonese', mk: true, pins: true, pinMode: false, sel: null, draft: null, imp: false, tab: 'start', sub: { runen: 0, rezepte: 0, welt: 0, mehr: 0 }, f: {}, search: false, q: '', open: {}, rq: '', cur: null, pick: [], locked: false, fb: '' };
+var ST = { mqdlc: true, mqopen: false, mreg: 'chersonese', mk: true, pins: true, pinMode: false, sel: null, draft: null, imp: false, tab: 'start', sub: { runen: 0, rezepte: 0, welt: 0, mehr: 0 }, f: {}, search: false, q: '', open: {}, rq: '', cur: null, pick: [], locked: false, fb: '' };
 
 /* ---------- Bausteine ---------- */
 function chips(key, opts) {
@@ -208,7 +259,7 @@ V.start = function () {
     '<button class="tile" data-act="go" data-t="mehr" data-s="0"><b>' + cp + '%</b><span>Checkliste erledigt</span></button>' +
     '<button class="tile" data-act="go" data-t="rezepte"><b>' + (cnt(FIRE) + cnt(POT) + cnt(ALCH) + cnt(CRAFT)) + '</b><span>Rezepte</span></button>' +
     '<button class="tile" data-act="go" data-t="welt"><b>' + MAPS.length + '</b><span>Karten &amp; ' + Object.keys(D.towns).length + ' Städte</span></button>' +
-    '<button class="tile" data-act="go" data-t="welt" data-s="3"><b>' + quests + '</b><span>Quests</span></button>' +
+    '<button class="tile" data-act="go" data-t="welt" data-s="3"><b>' + mqStats().pct + '%</b><span>Missionen erledigt</span></button>' +
     '<button class="tile" data-act="go" data-t="mehr" data-s="3"><b>' + BOSS.length + '</b><span>Bosse</span></button>' +
     '</div>' +
     '<h2>Schnell-Tipps</h2><div class="card"><ul class="pl">' +
@@ -325,7 +376,7 @@ V.welt = function () {
     out += '</div><h2>Orte in Chersonese</h2>' + D.places.map(function (p) { return '<div class="card"><h3>' + esc(p[0]) + '</h3><div class="sub">' + esc(p[2]) + '</div></div>'; }).join('');
     return out;
   }
-  var q = '<h2>Fraktionen</h2><div class="note">' + esc(D.factionNote) + '</div>' + D.factions.map(function (f) { return '<div class="card"><h3>' + esc(f[0]) + ' <span class="mut">' + esc(f[1]) + '</span></h3><div class="sub">' + esc(f[2]) + '</div></div>'; }).join('');
+  var q = mqView() + '<h2>Alle Fraktionen &amp; Quests</h2><div class="note">' + esc(D.factionNote) + '</div>' + D.factions.map(function (f) { return '<div class="card"><h3>' + esc(f[0]) + ' <span class="mut">' + esc(f[1]) + '</span></h3><div class="sub">' + esc(f[2]) + '</div></div>'; }).join('');
   Object.keys(D.quests).forEach(function (g) {
     q += '<details><summary>' + esc(g) + ' <span class="mut">' + D.quests[g].length + '</span></summary><div>' + D.quests[g].map(function (x) { return '<div class="row">' + esc(x[0]) + '<div class="mut">' + [x[1], x[2] && 'Zeitlimit: ' + x[2]].filter(Boolean).map(esc).join(' · ') + '</div></div>'; }).join('') + '</div></details>';
   });
@@ -540,6 +591,7 @@ document.addEventListener('click', function (e) {
   }
   if (a === 'next') { ST.cur = null; return render(true); }
   if (a === 'mreg') { e.preventDefault(); ST.mreg = v; ST.sel = null; ST.draft = null; return render(false); }
+  if (a === 'mqt') { ST[v] = !ST[v]; return render(true); }
   if (a === 'mt') { ST[v] = !ST[v]; return render(true); }
   if (a === 'pinmode') { ST.pinMode = !ST.pinMode; if (!ST.pinMode) ST.draft = null; return render(true); }
   if (a === 'pint') { var n0 = $('#pinn'); if (ST.draft) { ST.draft.n = n0 ? n0.value : ST.draft.n; ST.draft.t = v; } return render(true); }
@@ -553,6 +605,7 @@ document.addEventListener('click', function (e) {
 });
 document.addEventListener('change', function (e) {
   var t = e.target;
+  if (t.dataset && t.dataset.mq) { MQ[t.dataset.mq] = t.checked; save(MQK, MQ); return render(true); }
   if (t.dataset && t.dataset.chk) { C[t.dataset.chk] = t.checked; save(CK, C); return render(true); }
   if (t.dataset && t.dataset.skill) {
     var k = SK.filter(function (x) { return x.id === t.dataset.skill; })[0];
