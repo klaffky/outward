@@ -14,6 +14,20 @@ function fundline(name) {
   var row = function (l, t) { return t ? '<div><span class="fl">' + l + '</span>' + esc(t) + '</div>' : ''; };
   return '<div class="fd">' + row('Händler', r[1]) + row('Drops', r[2]) + row('Sammeln', r[3]) + '</div>';
 }
+var WL = [], WM = {};
+(function () { var typ = ''; (window.WEAP || '').split('\n').forEach(function (l) {
+  if (l.charAt(0) === '#') { typ = l.slice(1); return; }
+  var p = l.split('|'); if (p.length < 11) return;
+  var o = { n: p[0], t: typ, dmg: p[1], imp: p[2], prot: p[3], bar: p[4], sta: p[5], spd: p[6], bon: p[7], dur: p[8], wt: p[9], eff: p[10] };
+  WL.push(o); WM[o.n] = o; }); })();
+function statRows(o) {
+  var r = function (l, v) { return v && v !== '-' ? '<div><span class="fl">' + l + '</span>' + esc(v) + '</div>' : ''; };
+  return r('Schaden', o.dmg) + r('Impact', o.imp) + r('Schutz', o.prot) + r('Barriere', o.bar) + r('Ausdauer', o.sta) + r('Tempo', o.spd) + r('Elementbonus', o.bon) + r('Haltbarkeit', o.dur) + r('Gewicht', o.wt) + r('Effekte', o.eff);
+}
+function statsHtml(name) {
+  var o = WM[name]; if (!o) return '';
+  return '<details class="st"><summary>Werte anzeigen</summary><div class="fd">' + statRows(o) + '</div></details>';
+}
 var FOODL = window.FOOD ? parse(window.FOOD, 5) : [], FOODM = {};
 FOODL.forEach(function (r) { FOODM[r[0]] = r; });
 function fxline(name) {
@@ -232,7 +246,7 @@ function mqView() {
 var TABS = [
   { k: 'start', l: 'Start', subs: [] },
   { k: 'runen', l: 'Runen', subs: ['Zauber', 'Training', 'Skills', 'Regeln'] },
-  { k: 'rezepte', l: 'Rezepte', subs: ['Kochen', 'Alchemie', 'Basteln', 'Essen', 'Fundorte'] },
+  { k: 'rezepte', l: 'Rezepte', subs: ['Kochen', 'Alchemie', 'Basteln', 'Essen', 'Fundorte', 'Waffen'] },
   { k: 'welt', l: 'Welt', subs: ['Karte', 'Wiki-Bilder', 'Städte', 'Missionen'] },
   { k: 'mehr', l: 'Mehr', subs: ['Checkliste', 'Skills', 'Rucksäcke', 'Bosse', 'Wissen'] }
 ];
@@ -253,7 +267,7 @@ function chips(key, opts) {
 function curF(key, opts) { return ST.f[key] || opts[0]; }
 function recipe(name, qty, ingr, srcTag) {
   var tag = srcTag === 'S' ? '<span class="tag s">Soroboreans</span>' : srcTag === 'TB' ? '<span class="tag tb">Three Brothers</span>' : '';
-  return '<div class="card"><div class="item"><div class="l"><h3>' + nm(name) + tag + '</h3>' + orig(name) + '</div>' + (qty && qty > 1 ? '<span class="qty">×' + esc(qty) + '</span>' : '') + '</div><div class="ing">' + ing(ingr) + '</div>' + fxline(name) + '</div>';
+  return '<div class="card"><div class="item"><div class="l"><h3>' + nm(name) + tag + '</h3>' + orig(name) + '</div>' + (qty && qty > 1 ? '<span class="qty">×' + esc(qty) + '</span>' : '') + '</div><div class="ing">' + ing(ingr) + '</div>' + fxline(name) + statsHtml(name) + '</div>';
 }
 function dot(r, big) { return '<span class="r ' + r + (big ? ' big' : '') + '">' + RL[r] + '</span>'; }
 function formula(s) { return '<span class="formula">' + (s.adv ? '<span class="gt">+</span>' : '') + dot(s.seq[0]) + '<span class="gt">›</span>' + dot(s.seq[1]) + '</span>'; }
@@ -381,6 +395,14 @@ V.rezepte = function () {
       '<p class="mut">' + fl2.length + ' von ' + FUNDL.length + ' Zutaten mit Fundorten</p>' +
       fl2.map(function (r) { return '<div class="card"><div class="l"><h3>' + nm(r[0]) + '</h3>' + orig(r[0]) + '</div>' + fundline(r[0]) + '</div>'; }).join('') +
       '<div class="note"><b>Stand:</b> Das sind die wichtigsten Zutaten für Kochen, Alchemie und Basteln. Waffen, Rüstungen und weitere Zutaten folgen etappenweise. Ortsnamen und Händlernamen stehen englisch. Fast jede Zutat steckt außerdem in vielen Truhen und Leichen, das steht nicht extra dabei.</div>' + dehint();
+  }
+  if (s === 5) {
+    var types = ['Alle'].concat(WL.map(function (o) { return o.t; }).filter(function (t, i, arr) { return arr.indexOf(t) === i; })), ft = curF('wt', types);
+    var wl = WL.filter(function (o) { return (ft === 'Alle' || o.t === ft) && (!q || match(q, o.n + ' ' + de(o.n) + ' ' + o.eff + ' ' + o.t)); });
+    return '<input class="field" id="rq" type="search" placeholder="Waffe oder Effekt suchen" autocomplete="off" value="' + esc(ST.rq) + '">' + chips('wt', types) +
+      '<p class="mut">' + wl.length + ' von ' + WL.length + ' Waffen und Schilden</p>' +
+      wl.map(function (o) { return '<div class="card"><details class="st w"><summary><span class="l"><h3>' + nm(o.n) + '<span class="tag">' + esc(o.t) + '</span></h3>' + orig(o.n) + '</span><span class="sm">' + esc(o.dmg) + ' · Impact ' + esc(o.imp) + '</span></summary><div class="fd">' + statRows(o) + '</div>' + fundline(o.n) + '</details></div>'; }).join('') +
+      '<div class="note"><b>Stand:</b> Einhand-, Streitkolben-, Axt-, Speer-, Hellebarden-, Dolch-, Bogen- und Schildwerte. Zweihandschwerter, -äxte und -streitkolben sind nur teilweise drin, Pistolen, Chakrams, Fäuste und Rüstungen folgen. Schadensarten und Effekte stehen wie im Wiki.</div>' + dehint();
   }
   var ob = ['Alle', 'Allgemein', 'Waffen'], fb = curF('ba', ob);
   var idx = CRAFT.findIndex(function (r) { return r[0] === 'Assassin Claymore'; });
@@ -564,6 +586,7 @@ function searchIndex(q) {
   };
   FIRE.forEach(function (r) { add('Kochen', r[0], r[1], 'rezepte', 0, ing(r[1]).replace(/<[^>]+>/g, '')); });
   FUNDL.forEach(function (r) { add('Fundort', r[0], r[1].slice(0, 90), 'rezepte', 4, r[1] + ' ' + r[2] + ' ' + r[3]); });
+  WL.forEach(function (o) { add('Waffe', o.n, o.dmg + ' · Impact ' + o.imp, 'rezepte', 5, o.eff + ' ' + o.t); });
   FOODL.forEach(function (r) { add('Essen', r[0], r[4] || 'keine Effekte', 'rezepte', 3, ''); });
   POT.forEach(function (r) { add('Kochen', r[0], r[2], 'rezepte', 0, r[2].split(', ').map(de).join(' ')); });
   ALCH.forEach(function (r) { add('Alchemie', r[0], r[2], 'rezepte', 1, r[2].split(', ').map(de).join(' ')); });

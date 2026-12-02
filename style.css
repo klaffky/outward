@@ -166,3 +166,10 @@ textarea.field{resize:vertical}
 
 .fx{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:14px}.fx b{font-weight:600;color:var(--gold)}.fx small{display:block;margin-top:2px;color:var(--mut);font-size:12.5px}
 .fd{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}.fd div{margin-top:4px}.fl{display:inline-block;min-width:62px;margin-right:6px;font-weight:600;color:var(--teal)}
+.st summary{cursor:pointer;color:var(--gold);font-size:13.5px;margin-top:8px;list-style:none}.st summary::-webkit-details-marker{display:none}.st.w summary{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:0;color:inherit}.st.w .sm{font-size:12.5px;color:var(--mut);text-align:right;flex:0 0 auto;max-width:48%}
+details.st{background:none;border:0;border-radius:0;margin:0}
+.card details.st.w{margin:0}
+.st summary{padding:0}.st:not(.w) summary{padding:8px 0 0;display:block}.st:not(.w) summary::after{content:"";}
+.st.w summary{padding:0}
+details.st>div{padding:8px 0 0}
+body{overflow-x:hidden}
