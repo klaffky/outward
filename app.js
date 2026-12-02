@@ -118,12 +118,45 @@ var MAPS = [
 var TOWNLINK = { Cierzo: 'Cierzo', Berg: 'Berg', Levant: 'Levant', Monsoon: 'Monsoon', 'Harmattan (DLC)': 'Harmattan', 'New Sirocco (DLC)': 'New_Sirocco' };
 var fp = function (f) { return W + '/wiki/Special:FilePath/' + encodeURIComponent(f); };
 
+
+/* ---------- Eigene Karte (Bilder: Outward-Community auf Reddit, Spielkarten von Nine Dots) ---------- */
+var REG = [
+  { k: 'chersonese', n: 'Chersonese', img: 'img/chersonese.jpg', mk: [
+    ['Cierzo', 'city', 7.9, 28.1, 'Cierzo'], ['Conflux Mountain', 'poi', 45.2, 56.5], ['Vigil Pylon', 'pylon', 86.2, 62.3], ['Fort', 'poi', 65.9, 35.1],
+    ['Bandit Camp', 'poi', 40.0, 8.8], ['Ancient Ruins', 'poi', 57.4, 8.5], ['Cabal of Wind Tower', 'poi', 88.0, 17.5], ['Bandit Camp', 'poi', 62.4, 69.6],
+    ['Vendavel Fortress', 'poi', 26.8, 82.8], ['Ancient Ruins', 'poi', 49.0, 91.4],
+    ['Nach Hallowed Marsh', 'exit', 93.7, 47.2, 'marsh'], ['Nach Enmerkar Forest', 'exit', 93.7, 74.1, 'enmerkar'] ] },
+  { k: 'marsh', n: 'Hallowed Marsh', img: 'img/hallowed-marsh.jpg', mk: [
+    ['Monsoon', 'city', 47.4, 8.4, 'Monsoon'], ['Vigil Pylon', 'pylon', 56.8, 11.8], ["Giants' Village", 'city', 82.9, 24.6], ['Old Windmill', 'poi', 36.9, 19.6],
+    ['Huge Tree', 'poi', 19.7, 33.7], ['Huge Tree', 'poi', 52.7, 40.0], ["Giants' Ruins", 'poi', 79.2, 42.6], ['Dark Ziggurat', 'poi', 14.6, 53.5],
+    ['Ancient Ruins', 'poi', 38.3, 61.7], ['Ziggurat Passage', 'poi', 83.9, 56.8], ['Cabal of Wind Tower', 'poi', 22.5, 74.7], ['Abandoned Ziggurat', 'poi', 40.6, 72.3],
+    ['Jade Quarry', 'poi', 32.1, 85.9], ['Spire of Light', 'poi', 75.6, 84.5],
+    ['Nach Enmerkar Forest', 'exit', 93.0, 74.7, 'enmerkar'], ['Nach Chersonese', 'exit', 12.7, 87.7, 'chersonese'] ] },
+  { k: 'enmerkar', n: 'Enmerkar Forest', img: 'img/enmerkar-forest.jpg', mk: [
+    ['Berg', 'city', 62.3, 29.7, 'Berg'], ['Fort', 'poi', 43.4, 13.7], ['Lonely Tower', 'poi', 22.3, 22.1], ['Old Windmill', 'poi', 36.8, 22.1], ['Lonely Tower', 'poi', 13.1, 33.0],
+    ['Face of the Ancients', 'poi', 72.8, 14.9], ['Abandoned Docks', 'poi', 53.0, 39.5], ['Ruined Settlement', 'poi', 31.5, 50.8], ['Ruined Settlement', 'poi', 58.4, 51.8],
+    ['Vigil Pylon', 'pylon', 80.5, 55.8], ['Cabal of Wind Temple', 'poi', 28.5, 65.0], ['Colossal Hive', 'poi', 76.1, 70.4], ['Ruined Settlement', 'poi', 59.6, 73.9],
+    ['Old Windmill', 'poi', 28.0, 80.3], ['Huge Burning Tree', 'poi', 54.0, 80.8], ['Colossal Hive', 'poi', 85.2, 81.9], ['Ruined Settlement', 'poi', 69.7, 85.0], ['Bandit Camp', 'poi', 47.7, 90.2],
+    ['Nach Chersonese', 'exit', 16.4, 7.7, 'chersonese'], ['Nach Hallowed Marsh', 'exit', 71.5, 7.7, 'marsh'], ['Nach Abrassar', 'exit', 93.0, 41.7, 'abrassar'] ] },
+  { k: 'abrassar', n: 'Abrassar', img: 'img/abrassar.jpg', mk: [
+    ['Levant', 'city', 80.1, 57.4, 'Levant'], ['Vigil Pylon', 'pylon', 8.2, 27.9], ['Ruins of Old Levant', 'poi', 16.9, 30.7], ['Abandoned Docks', 'poi', 37.9, 22.7],
+    ['Cabal of Wind Tower', 'poi', 52.2, 24.5], ['Fort', 'poi', 77.7, 30.2], ['Parched Shipwrecks', 'poi', 45.7, 32.1], ['The Walled Garden', 'poi', 59.0, 37.3],
+    ['Stone Titan Caves', 'poi', 33.0, 43.5], ["Nomad's Oasis", 'poi', 17.5, 74.0], ['Ancient Ruins', 'poi', 60.7, 72.6], ['Colossal Hive', 'poi', 47.3, 84.0],
+    ['Sand Rose Cave', 'poi', 82.9, 82.9], ['Nach Enmerkar Forest', 'exit', 17.1, 86.0, 'enmerkar'] ] }
+];
+var PINK = 'outward-pins-v1';
+var PINS = load(PINK, {});
+var PINTYPES = ['Kiste', 'Händler', 'Ort', 'Notiz'];
+var VIEW = {};
+var TYPEL = { city: 'Stadt', pylon: 'Vigil Pylon', poi: 'Ort', exit: 'Ausgang' };
+var regOf = function (k) { return REG.filter(function (r) { return r.k === k; })[0]; };
+
 /* ---------- Zustand ---------- */
 var TABS = [
   { k: 'start', l: 'Start', subs: [] },
   { k: 'runen', l: 'Runen', subs: ['Zauber', 'Training', 'Skills', 'Regeln'] },
   { k: 'rezepte', l: 'Rezepte', subs: ['Kochen', 'Alchemie', 'Basteln'] },
-  { k: 'welt', l: 'Welt', subs: ['Interaktiv', 'Karten', 'Städte', 'Quests'] },
+  { k: 'welt', l: 'Welt', subs: ['Karte', 'Wiki-Bilder', 'Städte', 'Quests'] },
   { k: 'mehr', l: 'Mehr', subs: ['Checkliste', 'Skills', 'Rucksäcke', 'Bosse', 'Wissen'] }
 ];
 var ICON = {
@@ -133,7 +166,7 @@ var ICON = {
   welt: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
   mehr: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'
 };
-var ST = { tab: 'start', sub: { runen: 0, rezepte: 0, welt: 0, mehr: 0 }, f: {}, search: false, q: '', open: {}, rq: '', cur: null, pick: [], locked: false, fb: '' };
+var ST = { mreg: 'chersonese', mk: true, pins: true, pinMode: false, sel: null, draft: null, imp: false, tab: 'start', sub: { runen: 0, rezepte: 0, welt: 0, mehr: 0 }, f: {}, search: false, q: '', open: {}, rq: '', cur: null, pick: [], locked: false, fb: '' };
 
 /* ---------- Bausteine ---------- */
 function chips(key, opts) {
@@ -263,11 +296,9 @@ function dehint() { return '<p class="mut" style="text-align:center">Deutsch bel
 /* Welt */
 V.welt = function () {
   var s = ST.sub.welt;
-  if (s === 0) {
-    return '<p class="lead">Interaktive Karte von tk-master, eingebettet. Zoomen und Verschieben mit zwei Fingern. Sie braucht Internet.</p><div class="card" style="padding:6px"><iframe class="mapframe" title="Outward Interactive Map" src="https://tk-master.github.io/OutwardInteractiveMap/" loading="lazy" allowfullscreen></iframe></div><div class="links"><a href="https://tk-master.github.io/OutwardInteractiveMap/" target="_blank" rel="noopener">Karte im Vollbild öffnen</a></div><div class="note">Falls die Karte hier leer bleibt, öffne sie über den Link. Die Wiki-Karten findest du unter „Karten“.</div>';
-  }
+  if (s === 0) return mapView();
   if (s === 1) {
-    var h = '<p class="lead">Die Bilder kommen live aus dem Outward-Wiki (Internet nötig). Tippe ein Bild, um es groß zu öffnen.</p>';
+    var h = '<p class="lead">Die Bilder kommen live aus dem Outward-Wiki (Internet nötig). Tippe ein Bild, um es groß zu öffnen.</p><div class="links" style="margin:0 0 12px"><a href="https://tk-master.github.io/OutwardInteractiveMap/" target="_blank" rel="noopener">Externe interaktive Karte (tk-master) öffnen</a></div>';
     h += MAPS.map(function (m) {
       return '<div class="card"><h3>' + esc(m[0]) + '</h3><a href="' + fp(m[1][0]) + '" target="_blank" rel="noopener"><img class="mapimg" loading="lazy" alt="' + esc(m[0]) + '" src="' + fp(m[1][0]) + '"' + (m[1][1] ? ' data-alt="' + fp(m[1][1]) + '"' : '') + '></a><div class="links"><a href="' + W + '/wiki/' + m[2] + '" target="_blank" rel="noopener">Ortsseite im Wiki</a></div></div>';
     }).join('');
@@ -288,6 +319,99 @@ V.welt = function () {
   });
   return q;
 };
+
+
+/* Karte */
+function curPins() { return PINS[ST.mreg] || (PINS[ST.mreg] = []); }
+function mapView() {
+  var R = regOf(ST.mreg), h = '';
+  h += '<div class="chips">' + REG.map(function (r) { return '<button class="chip" data-act="mreg" data-v="' + r.k + '" aria-pressed="' + (r.k === ST.mreg) + '">' + r.n + '</button>'; }).join('') + '</div>';
+  h += '<div id="mapbox" class="mapbox"><div id="mapstage" class="mapstage"><img src="' + R.img + '" alt="' + esc(R.n) + '" draggable="false">';
+  if (ST.mk) R.mk.forEach(function (m, i) { h += '<button class="mk t-' + m[1] + (ST.sel && ST.sel.k === 'm' && ST.sel.i === i ? ' on' : '') + '" data-mk="' + i + '" style="left:' + m[2] + '%;top:' + m[3] + '%" aria-label="' + esc(m[0]) + '"></button>'; });
+  if (ST.pins) curPins().forEach(function (p, i) { h += '<button class="mk pin p-' + PINTYPES.indexOf(p.t) + (ST.sel && ST.sel.k === 'p' && ST.sel.i === i ? ' on' : '') + '" data-pin="' + i + '" style="left:' + p.x + '%;top:' + p.y + '%" aria-label="' + esc(p.t) + '"></button>'; });
+  if (ST.draft) h += '<span class="mk pin draft" style="left:' + ST.draft.x + '%;top:' + ST.draft.y + '%"></span>';
+  h += '</div></div>';
+  h += '<div class="chips" style="margin-top:12px"><button class="chip" data-act="mt" data-v="mk" aria-pressed="' + ST.mk + '">Orte</button><button class="chip" data-act="mt" data-v="pins" aria-pressed="' + ST.pins + '">Eigene Pins</button><button class="chip" data-act="pinmode" aria-pressed="' + ST.pinMode + '">' + (ST.pinMode ? 'Pin-Modus an: tippe auf die Karte' : '+ Pin setzen') + '</button></div>';
+  h += '<div class="card" id="mapinfo">' + mapInfo() + '</div>';
+  h += '<div class="chips"><button class="chip" data-act="pinexp" aria-pressed="false">Pins kopieren</button><button class="chip" data-act="pinimp" aria-pressed="' + ST.imp + '">Pins einfügen</button></div>';
+  if (ST.imp) h += '<textarea id="pinimpt" class="field" rows="3" placeholder="Kopierten Pin-Text hier einfügen"></textarea><button class="btn gold" data-act="pinimpgo">Übernehmen</button>';
+  h += '<div class="note">Zwei Finger zum Zoomen, ein Finger zum Verschieben. Die Karte ist ein Foto mit niedriger Auflösung, bei starkem Zoom wird sie unscharf. Orte und Beschriftungen sind englisch, wie im Bild. Die Pins sind nur auf diesem Gerät gespeichert. Kartenbild: Outward-Community (Reddit), Spielkarten © Nine Dots Studio.</div>';
+  return h;
+}
+function mapInfo() {
+  var R = regOf(ST.mreg);
+  if (ST.draft) {
+    var d = ST.draft;
+    return '<h3>Neuer Pin</h3><div class="chips" style="margin:10px 0">' + PINTYPES.map(function (t) { return '<button class="chip" data-act="pint" data-v="' + t + '" aria-pressed="' + (d.t === t) + '">' + t + '</button>'; }).join('') + '</div><input id="pinn" class="field" type="text" maxlength="80" placeholder="Notiz, z. B. Truhe hinter dem Felsen" value="' + esc(d.n || '') + '"><button class="btn gold" data-act="pinsave">Speichern</button> <button class="btn" data-act="pincancel">Abbrechen</button>';
+  }
+  var sel = ST.sel;
+  if (sel && sel.k === 'p') {
+    var p = curPins()[sel.i]; if (!p) return '<span class="mut">Tippe auf einen Marker.</span>';
+    return '<h3>' + esc(p.t) + '<span class="tag">Eigener Pin</span></h3><div class="sub">' + esc(p.n || 'Ohne Notiz') + '</div><div style="margin-top:10px"><button class="btn" data-act="pindel">Pin löschen</button></div>';
+  }
+  if (sel && sel.k === 'm') {
+    var m = R.mk[sel.i]; if (!m) return '<span class="mut">Tippe auf einen Marker.</span>';
+    var out = '<h3>' + esc(m[0]) + '<span class="tag">' + TYPEL[m[1]] + '</span></h3>';
+    if (m[1] === 'exit') return out + '<div style="margin-top:10px"><button class="btn gold" data-act="mreg" data-v="' + m[4] + '">Zur Karte ' + esc(regOf(m[4]).n) + '</button></div>';
+    var t = m[4] && D.towns[m[4]];
+    if (t) {
+      var L = { merchants: 'Händler', smith: 'Schmied', teachers: 'Lehrer', trainers: 'Trainer', inn: 'Gasthaus', house: 'Haus / Lager' };
+      Object.keys(L).forEach(function (k) { if (t[k]) out += '<div class="row"><b>' + L[k] + '</b><div class="mut">' + esc(t[k]) + '</div></div>'; });
+      return out + '<div class="links"><a href="#" data-act="go" data-t="welt" data-s="2">Alle Stadt-Infos</a></div>';
+    }
+    var pl = D.places.filter(function (x) { return x[0] === m[0]; })[0];
+    return out + '<div class="sub">' + (pl ? esc(pl[2]) : 'Keine Details in der App. Eigene Notiz? Setze einen Pin daneben.') + '</div>';
+  }
+  return '<span class="mut">Tippe auf einen Marker für Infos. Mit „+ Pin setzen“ markierst du eigene Fundorte.</span>';
+}
+function initMap() {
+  var box = $('#mapbox'), st = $('#mapstage'); if (!box || !st) return;
+  var V = VIEW[ST.mreg] || (VIEW[ST.mreg] = { x: 0, y: 0, k: 1 });
+  function apply() {
+    var W = box.clientWidth, H = box.clientHeight, k = V.k;
+    V.x = Math.min(0, Math.max(W * (1 - k), V.x)); V.y = Math.min(0, Math.max(H * (1 - k), V.y));
+    st.style.transform = 'translate(' + V.x + 'px,' + V.y + 'px) scale(' + k + ')';
+    st.style.setProperty('--inv', 1 / k);
+  }
+  function zoomAt(cx, cy, nk) { nk = Math.min(6, Math.max(1, nk)); var f = nk / V.k; V.x = cx - (cx - V.x) * f; V.y = cy - (cy - V.y) * f; V.k = nk; apply(); }
+  apply();
+  var ptrs = {}, moved = 0, t0 = 0, lastD = 0, single = true;
+  box.addEventListener('pointerdown', function (e) {
+    try { box.setPointerCapture(e.pointerId); } catch (x) {}
+    ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var n = Object.keys(ptrs).length;
+    if (n === 1) { moved = 0; t0 = Date.now(); single = true; } else { single = false; lastD = 0; }
+  });
+  box.addEventListener('pointermove', function (e) {
+    var p = ptrs[e.pointerId]; if (!p) return;
+    var ids = Object.keys(ptrs), r = box.getBoundingClientRect();
+    if (ids.length === 1) { var dx = e.clientX - p.x, dy = e.clientY - p.y; V.x += dx; V.y += dy; moved += Math.abs(dx) + Math.abs(dy); p.x = e.clientX; p.y = e.clientY; apply(); }
+    else if (ids.length === 2) {
+      p.x = e.clientX; p.y = e.clientY;
+      var a = ptrs[ids[0]], b = ptrs[ids[1]], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (lastD) { zoomAt((a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top, V.k * d / lastD); }
+      lastD = d; moved += 10;
+    }
+  });
+  function up(e) {
+    var had = ptrs[e.pointerId]; delete ptrs[e.pointerId];
+    if (!had) return;
+    if (Object.keys(ptrs).length === 0 && single && moved < 8 && Date.now() - t0 < 500 && e.type === 'pointerup') tap(e);
+    if (Object.keys(ptrs).length < 2) lastD = 0;
+  }
+  box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+  box.addEventListener('wheel', function (e) { e.preventDefault(); var r = box.getBoundingClientRect(); zoomAt(e.clientX - r.left, e.clientY - r.top, V.k * (e.deltaY < 0 ? 1.2 : 1 / 1.2)); }, { passive: false });
+  function tap(e) {
+    var el = document.elementFromPoint(e.clientX, e.clientY), m = el && el.closest ? el.closest('[data-mk],[data-pin]') : null;
+    if (m && m.dataset.mk != null) { ST.sel = { k: 'm', i: +m.dataset.mk }; ST.draft = null; return render(true); }
+    if (m && m.dataset.pin != null) { ST.sel = { k: 'p', i: +m.dataset.pin }; ST.draft = null; return render(true); }
+    if (ST.pinMode) {
+      var r = st.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
+      ST.draft = { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, t: 'Kiste', n: '' }; ST.sel = null; return render(true);
+    }
+    ST.sel = null; render(true);
+  }
+}
 
 /* Mehr */
 V.mehr = function () {
@@ -319,8 +443,8 @@ V.mehr = function () {
 
 /* Suche */
 function searchIndex(q) {
-  var out = [], add = function (kind, title, sub, t, s, key) {
-    if (match(q, title + ' ' + de(title) + ' ' + sub + ' ' + (key || ''))) out.push({ kind: kind, title: has(title) ? DE[title] : title, sub: sub, t: t, s: s });
+  var out = [], add = function (kind, title, sub, t, s, key, r) {
+    if (match(q, title + ' ' + de(title) + ' ' + sub + ' ' + (key || ''))) out.push({ kind: kind, title: has(title) ? DE[title] : title, sub: sub, t: t, s: s, r: r });
   };
   FIRE.forEach(function (r) { add('Kochen', r[0], r[1], 'rezepte', 0, ing(r[1]).replace(/<[^>]+>/g, '')); });
   POT.forEach(function (r) { add('Kochen', r[0], r[2], 'rezepte', 0, r[2].split(', ').map(de).join(' ')); });
@@ -329,6 +453,7 @@ function searchIndex(q) {
   Object.keys(D.towns).forEach(function (t) { add('Stadt', t, Object.keys(D.towns[t]).map(function (k) { return D.towns[t][k]; }).join(' · '), 'welt', 2); });
   D.places.forEach(function (p) { add('Ort', p[0], p[2], 'welt', 2); });
   MAPS.forEach(function (m) { add('Karte', m[0], 'Karte', 'welt', 1); });
+  REG.forEach(function (r) { r.mk.forEach(function (m) { if (m[1] !== 'exit') add('Ort', m[0], r.n, 'welt', 0, '', r.k); }); });
   Object.keys(D.quests).forEach(function (g) { D.quests[g].forEach(function (x) { add('Quest', x[0], x[1] || '', 'welt', 3); }); });
   D.trainerSkills.forEach(function (t) { add('Skill', t[1], t[0] + ' · ' + t[2], 'mehr', 1); });
   D.trees.forEach(function (t) { add('Skill', t[0], t[1] + ' · ' + t[2], 'mehr', 1); });
@@ -344,7 +469,7 @@ function searchResults() {
   if (q.length < 2) return '<p class="mut">Mindestens zwei Buchstaben. Deutsch oder englisch.</p>';
   var r = searchIndex(q);
   return '<p class="mut">' + r.length + ' Treffer</p>' + r.slice(0, 60).map(function (x) {
-    return '<button class="card" style="display:block;width:100%;text-align:left;cursor:pointer" data-act="go" data-t="' + x.t + '" data-s="' + x.s + '"><h3>' + esc(x.title) + '<span class="tag">' + x.kind + '</span></h3><div class="sub">' + esc(x.sub.slice(0, 160)) + '</div></button>';
+    return '<button class="card" style="display:block;width:100%;text-align:left;cursor:pointer" data-act="go" data-t="' + x.t + '" data-s="' + x.s + '"' + (x.r ? ' data-r="' + x.r + '"' : '') + '><h3>' + esc(x.title) + '<span class="tag">' + x.kind + '</span></h3><div class="sub">' + esc(x.sub.slice(0, 160)) + '</div></button>';
   }).join('');
 }
 
@@ -357,6 +482,7 @@ function render(keepScroll) {
     ? '<input class="field" id="gq" type="search" placeholder="Alles durchsuchen: Zutat, Rezept, Ort, Quest …" autocomplete="off" value="' + esc(ST.q) + '"><div id="sr">' + searchResults() + '</div>'
     : V[ST.tab]();
   if (!ST.search && ST.tab === 'runen' && ST.sub.runen === 2) updSum();
+  if (!ST.search && ST.tab === 'welt' && ST.sub.welt === 0) initMap();
   window.scrollTo(0, keepScroll ? y : 0);
 }
 function go(tab, sub) { ST.search = false; ST.tab = tab; if (sub != null && ST.sub[tab] != null) ST.sub[tab] = sub; if (tab === 'runen' && ST.sub.runen === 1) ST.cur = null; render(false); }
@@ -365,7 +491,7 @@ function go(tab, sub) { ST.search = false; ST.tab = tab; if (sub != null && ST.s
 document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-act]'); if (!b) return;
   var a = b.dataset.act, v = b.dataset.v;
-  if (a === 'go') return go(b.dataset.t, b.dataset.s != null ? +b.dataset.s : null);
+  if (a === 'go') { e.preventDefault(); if (b.dataset.r) { ST.mreg = b.dataset.r; ST.sel = null; ST.draft = null; } return go(b.dataset.t, b.dataset.s != null ? +b.dataset.s : null); }
   if (a === 'sub') { ST.sub[ST.tab] = +v; if (ST.tab === 'runen' && +v === 1) ST.cur = null; return render(false); }
   if (a === 'f') { ST.f[b.dataset.k] = v; return render(true); }
   if (a === 'tog') { ST.open[v] = !ST.open[v]; return render(true); }
@@ -381,6 +507,16 @@ document.addEventListener('click', function (e) {
     return render(true);
   }
   if (a === 'next') { ST.cur = null; return render(true); }
+  if (a === 'mreg') { e.preventDefault(); ST.mreg = v; ST.sel = null; ST.draft = null; return render(false); }
+  if (a === 'mt') { ST[v] = !ST[v]; return render(true); }
+  if (a === 'pinmode') { ST.pinMode = !ST.pinMode; if (!ST.pinMode) ST.draft = null; return render(true); }
+  if (a === 'pint') { var n0 = $('#pinn'); if (ST.draft) { ST.draft.n = n0 ? n0.value : ST.draft.n; ST.draft.t = v; } return render(true); }
+  if (a === 'pincancel') { ST.draft = null; return render(true); }
+  if (a === 'pinsave') { var n1 = $('#pinn'); if (ST.draft) { curPins().push({ x: ST.draft.x, y: ST.draft.y, t: ST.draft.t, n: n1 ? n1.value.trim() : '' }); save(PINK, PINS); ST.sel = { k: 'p', i: curPins().length - 1 }; ST.draft = null; } return render(true); }
+  if (a === 'pindel') { if (ST.sel && ST.sel.k === 'p') { curPins().splice(ST.sel.i, 1); save(PINK, PINS); ST.sel = null; } return render(true); }
+  if (a === 'pinexp') { var txt = JSON.stringify(PINS); try { navigator.clipboard.writeText(txt); b.textContent = 'Kopiert'; } catch (x) { b.textContent = 'Kopieren nicht möglich'; } return; }
+  if (a === 'pinimp') { ST.imp = !ST.imp; return render(true); }
+  if (a === 'pinimpgo') { var ta = $('#pinimpt'); try { var obj = JSON.parse(ta.value); Object.keys(obj).forEach(function (rk) { if (!regOf(rk) || !Array.isArray(obj[rk])) return; obj[rk].forEach(function (p) { if (typeof p.x === 'number' && typeof p.y === 'number' && PINTYPES.indexOf(p.t) >= 0) (PINS[rk] = PINS[rk] || []).push({ x: p.x, y: p.y, t: p.t, n: String(p.n || '').slice(0, 80) }); }); }); save(PINK, PINS); ST.imp = false; } catch (x) { ta.value = ''; ta.placeholder = 'Das war kein gültiger Pin-Text.'; return; } return render(true); }
   if (a === 'reset') { C = {}; save(CK, C); return render(true); }
 });
 document.addEventListener('change', function (e) {
@@ -407,6 +543,7 @@ document.addEventListener('error', function (e) {
 $('#searchbtn').addEventListener('click', function () { ST.search = !ST.search; render(false); if (ST.search) { var g = $('#gq'); if (g) g.focus(); } });
 
 window.OW = { go: go, ST: ST, render: render, search: function (q) { ST.q = q; return searchResults(); }, stats: { de: NAMES_DE, total: NAMES_TOTAL } };
-(function () { var h = (location.hash || '').replace('#', '').split('/'), t = TABS.filter(function (x) { return x.k === h[0]; })[0]; if (t) { ST.tab = t.k; if (h[1] != null && ST.sub[t.k] != null && +h[1] < t.subs.length) ST.sub[t.k] = +h[1]; } })();
+(function () { var h = (location.hash || '').replace('#', '').split('/'), t = TABS.filter(function (x) { return x.k === h[0]; })[0]; if (h[2] && regOf(h[2])) ST.mreg = h[2];
+  if (t) { ST.tab = t.k; if (h[1] != null && ST.sub[t.k] != null && +h[1] < t.subs.length) ST.sub[t.k] = +h[1]; } })();
 render(false);
 })();
