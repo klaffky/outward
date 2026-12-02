@@ -35,7 +35,22 @@ function fxline(name) {
   var v = [r[1] ? 'Durst ' + r[1] : '', r[2] ? 'Hunger ' + r[2] : '', r[3] ? 'hält ' + r[3] : ''].filter(Boolean).join(' · ');
   return '<div class="fx">' + (r[4] ? '<b>' + esc(r[4]) + '</b>' : '<span class="mut">keine Effekte</span>') + (v ? '<small>' + esc(v) + '</small>' : '') + '</div>';
 }
-var KL = { Giant: 'Riese', Wildlife: 'Wildtier', 'Fire Elemental': 'Feuerelementar', Ghost: 'Geist', Scourge: 'Geißel', Troglodyte: 'Troglodyt', 'Living Thought': 'Lebender Gedanke', Humanoid: 'Humanoid' };
+var EL = [];
+(function () { var sec = ''; (window.ENEMY || '').split('\n').forEach(function (l) {
+  if (l.charAt(0) === '#') { sec = l.slice(1); return; }
+  var p = l.split('|'); if (p.length < 15) return;
+  EL.push({ n: p[0], k: p[1], hp: p[2], rg: p[3], r: p.slice(4, 11), imp: p[10], pr: p[11], im: p[12], dm: p[13], ef: p[14], s: sec }); }); })();
+var ERN = ['Physisch', 'Äther', 'Verfall', 'Blitz', 'Frost', 'Feuer', 'Impact'];
+function dt(t) { return String(t).replace(/Physical/g, 'Physisch').replace(/Ethereal/g, 'Äther').replace(/Decay/g, 'Verfall').replace(/Lightning/g, 'Blitz').replace(/Fire/g, 'Feuer').replace(/Frost/g, 'Frost').replace(/Varies/g, 'wechselnd').replace(/\bje\b/g, 'je'); }
+function weakOf(o) { return o.r.map(function (v, i) { return [ERN[i], parseInt(v, 10)]; }).filter(function (x) { return x[1] < 0; }); }
+function enemyCard(o) {
+  var wk = weakOf(o), res = o.r.map(function (v, i) { return v === '-' ? '' : '<span class="rs' + (parseInt(v, 10) < 0 ? ' neg' : parseInt(v, 10) >= 50 ? ' hi' : '') + '"><i>' + ERN[i] + '</i>' + esc(v) + '</span>'; }).join('');
+  var row = function (l, t) { return t && t !== '-' ? '<div><span class="fl">' + l + '</span>' + esc(t) + '</div>' : ''; };
+  var wtxt = wk.length ? wk.map(function (x) { return x[0] + ' ' + x[1] + '%'; }).join(', ') : 'keine Elementschwäche';
+  return '<div class="card"><details class="st w"><summary><span class="l"><h3>' + esc(o.n) + '<span class="tag">' + esc(KL[o.k] || o.k) + '</span></h3></span><span class="sm">' + esc(o.hp) + ' HP' + (wk.length ? ' · schwach: ' + esc(wk.map(function (x) { return x[0]; }).join('/')) : '') + '</span></summary>' +
+    '<div class="fd">' + row('HP', o.hp + (o.rg !== '-' ? ' (Regen ' + o.rg + '/s)' : '')) + row('Schwäche', wtxt) + row('Schutz', o.pr) + row('Immun gegen', o.im) + row('Angriff', dt(o.dm)) + row('Löst aus', o.ef) + '</div><div class="rsw">' + res + '</div></details></div>';
+}
+var KL = { Giant: 'Riese', Golem: 'Golem', Bandit: 'Bandit', Bandits: 'Bandit', Hive: 'Hive', Dweller: 'Dweller', Gargoyle: 'Gargoyle', Elemental: 'Elementar', Undead: 'Untot', 'Undead (Skeleton)': 'Untot (Skelett)', 'Undead (Ghost)': 'Untot (Geist)', Reptilian: 'Reptil', Wildlife: 'Wildtier', 'Fire Elemental': 'Feuerelementar', Ghost: 'Geist', Scourge: 'Geißel', Troglodyte: 'Troglodyt', 'Living Thought': 'Lebender Gedanke', Humanoid: 'Humanoid' };
 
 /* ---------- Namen: deutsch, wenn belegt ---------- */
 var has = function (n) { return Object.prototype.hasOwnProperty.call(DE, n); };
@@ -248,7 +263,7 @@ var TABS = [
   { k: 'runen', l: 'Runen', subs: ['Zauber', 'Training', 'Skills', 'Regeln'] },
   { k: 'rezepte', l: 'Rezepte', subs: ['Kochen', 'Alchemie', 'Basteln', 'Essen', 'Fundorte', 'Waffen'] },
   { k: 'welt', l: 'Welt', subs: ['Karte', 'Wiki-Bilder', 'Städte', 'Missionen'] },
-  { k: 'mehr', l: 'Mehr', subs: ['Checkliste', 'Skills', 'Rucksäcke', 'Bosse', 'Wissen'] }
+  { k: 'mehr', l: 'Mehr', subs: ['Checkliste', 'Skills', 'Rucksäcke', 'Bosse', 'Wissen', 'Gegner'] }
 ];
 var ICON = {
   start: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -576,6 +591,16 @@ V.mehr = function () {
   if (s === 3) {
     return '<div class="note">Alle Bosse sind optional. Meist in Unknown Arenas. Light Mender (Spire of Light) und Plague Doctor (Dark Ziggurat) gibt es nur einmal.</div><div class="tw"><table><tr><th>Boss</th><th>Klasse</th><th>HP</th></tr>' + BOSS.map(function (b) { return '<tr><td>' + esc(b[0]) + '</td><td>' + esc(KL[b[1]] || b[1]) + '</td><td>' + esc(b[2]) + '</td></tr>'; }).join('') + '</table></div><h2>Gegner</h2><div class="note">' + esc(D.enemies) + '</div>';
   }
+  if (s === 5) {
+    var secs = ['Alle', 'Standard', 'Einzigartig', 'Boss'], fs = curF('en', secs);
+    var wf = curF('ew', ['Alle', 'Schwach gegen Feuer', 'Schwach gegen Frost', 'Schwach gegen Blitz', 'Schwach gegen Äther', 'Schwach gegen Verfall', 'Schwach gegen Physisch']);
+    var wi = wf === 'Alle' ? -1 : ERN.slice(0, 6).indexOf(wf.replace('Schwach gegen ', ''));
+    var q5 = ST.rq.toLowerCase();
+    var el = EL.filter(function (o) { return (fs === 'Alle' || o.s === fs) && (wi < 0 || parseInt(o.r[wi], 10) < 0) && (!q5 || match(q5, o.n + ' ' + (KL[o.k] || o.k) + ' ' + o.ef + ' ' + o.k)); });
+    return '<input class="field" id="rq" type="search" placeholder="Gegner, Klasse oder Effekt suchen" autocomplete="off" value="' + esc(ST.rq) + '">' + chips('en', secs) + chips('ew', ['Alle', 'Schwach gegen Feuer', 'Schwach gegen Frost', 'Schwach gegen Blitz', 'Schwach gegen Äther', 'Schwach gegen Verfall', 'Schwach gegen Physisch']) +
+      '<p class="mut">' + el.length + ' von ' + EL.length + ' Gegnern</p>' + el.map(enemyCard).join('') +
+      '<div class="note"><b>Stand:</b> Standard-Gegner, Einzigartige und Bosse aus dem Wiki. Schwäche = negative Resistenz (du machst mehr Schaden). Gegnernamen und Statuseffekte stehen englisch wie im Wiki. Gegner-Varianten in Arenen oder Quests können abweichen; die Wiki-Tabelle ist nicht lückenlos geprüft, Bosse haben dort keinen Regen-Wert.</div>';
+  }
   return D.know.map(function (k) { return '<details open><summary>' + esc(k[0]) + '</summary><div><ul class="pl">' + k[1].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></details>'; }).join('');
 };
 
@@ -600,6 +625,7 @@ function searchIndex(q) {
   D.trees.forEach(function (t) { add('Skill', t[0], t[1] + ' · ' + t[2], 'mehr', 1); });
   PACKS.forEach(function (p) { add('Rucksack', p[0], p[3], 'mehr', 2); });
   BOSS.forEach(function (b) { add('Boss', b[0], b[1], 'mehr', 3); });
+  EL.filter(function (o) { return o.s !== 'Boss'; }).forEach(function (o) { add('Gegner', o.n, o.hp + ' HP · ' + (KL[o.k] || o.k), 'mehr', 5, o.ef + ' ' + o.k); });
   D.know.forEach(function (k) { k[1].forEach(function (x) { add('Wissen', k[0], x, 'mehr', 4); }); });
   SP.forEach(function (s) { add('Zauber', s.n, s.sub, 'runen', 0); });
   CL.forEach(function (sec) { sec.items.forEach(function (i) { add('Checkliste', i.x, i.s || '', 'mehr', 0); }); });
