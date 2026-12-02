@@ -163,3 +163,5 @@ textarea.field{resize:vertical}
 .sy.tri{clip-path:polygon(50% 5%,100% 95%,0 95%);background:#f2574a}
 .sy.pent{clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%)}
 .sy.pent.p{background:#a02dd9}.sy.pent.g{background:#46c45a}.sy.pent.r{background:#e02b2b}.sy.pent.b{background:#2f4bd6}
+
+.fx{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:14px}.fx b{font-weight:600;color:var(--gold)}.fx small{display:block;margin-top:2px;color:var(--mut);font-size:12.5px}

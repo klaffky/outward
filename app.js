@@ -7,6 +7,13 @@ var parse = function (t, n) { return t.split('\n').map(function (l) { return l.s
 
 var FIRE = parse(D.fire, 2), POT = parse(D.pot, 3), ALCH = parse(D.alch, 4), CRAFT = parse(D.craft, 3);
 var PACKS = parse(D.packs, 4), BOSS = parse(D.bosses, 3);
+var FOODL = window.FOOD ? parse(window.FOOD, 5) : [], FOODM = {};
+FOODL.forEach(function (r) { FOODM[r[0]] = r; });
+function fxline(name) {
+  var r = FOODM[name]; if (!r) return '';
+  var v = [r[1] ? 'Durst ' + r[1] : '', r[2] ? 'Hunger ' + r[2] : '', r[3] ? 'hält ' + r[3] : ''].filter(Boolean).join(' · ');
+  return '<div class="fx">' + (r[4] ? '<b>' + esc(r[4]) + '</b>' : '<span class="mut">keine Effekte</span>') + (v ? '<small>' + esc(v) + '</small>' : '') + '</div>';
+}
 var KL = { Giant: 'Riese', Wildlife: 'Wildtier', 'Fire Elemental': 'Feuerelementar', Ghost: 'Geist', Scourge: 'Geißel', Troglodyte: 'Troglodyt', 'Living Thought': 'Lebender Gedanke', Humanoid: 'Humanoid' };
 
 /* ---------- Namen: deutsch, wenn belegt ---------- */
@@ -218,7 +225,7 @@ function mqView() {
 var TABS = [
   { k: 'start', l: 'Start', subs: [] },
   { k: 'runen', l: 'Runen', subs: ['Zauber', 'Training', 'Skills', 'Regeln'] },
-  { k: 'rezepte', l: 'Rezepte', subs: ['Kochen', 'Alchemie', 'Basteln'] },
+  { k: 'rezepte', l: 'Rezepte', subs: ['Kochen', 'Alchemie', 'Basteln', 'Essen'] },
   { k: 'welt', l: 'Welt', subs: ['Karte', 'Wiki-Bilder', 'Städte', 'Missionen'] },
   { k: 'mehr', l: 'Mehr', subs: ['Checkliste', 'Skills', 'Rucksäcke', 'Bosse', 'Wissen'] }
 ];
@@ -239,7 +246,7 @@ function chips(key, opts) {
 function curF(key, opts) { return ST.f[key] || opts[0]; }
 function recipe(name, qty, ingr, srcTag) {
   var tag = srcTag === 'S' ? '<span class="tag s">Soroboreans</span>' : srcTag === 'TB' ? '<span class="tag tb">Three Brothers</span>' : '';
-  return '<div class="card"><div class="item"><div class="l"><h3>' + nm(name) + tag + '</h3>' + orig(name) + '</div>' + (qty && qty > 1 ? '<span class="qty">×' + esc(qty) + '</span>' : '') + '</div><div class="ing">' + ing(ingr) + '</div></div>';
+  return '<div class="card"><div class="item"><div class="l"><h3>' + nm(name) + tag + '</h3>' + orig(name) + '</div>' + (qty && qty > 1 ? '<span class="qty">×' + esc(qty) + '</span>' : '') + '</div><div class="ing">' + ing(ingr) + '</div>' + fxline(name) + '</div>';
 }
 function dot(r, big) { return '<span class="r ' + r + (big ? ' big' : '') + '">' + RL[r] + '</span>'; }
 function formula(s) { return '<span class="formula">' + (s.adv ? '<span class="gt">+</span>' : '') + dot(s.seq[0]) + '<span class="gt">›</span>' + dot(s.seq[1]) + '</span>'; }
@@ -336,18 +343,30 @@ V.rezepte = function () {
     h = field + chips('ko', o);
     if (f === 'Alle' || f.indexOf('Lager') === 0) {
       var fl = FIRE.filter(function (r) { return okR(r[0], r[1]); });
-      if (fl.length) h += '<h2>Lagerfeuer</h2>' + fl.map(function (r) { return '<div class="card"><div class="l"><h3>' + nm(r[0]) + '</h3>' + orig(r[0]) + '</div><div class="ing">aus ' + ing(r[1]) + '</div></div>'; }).join('');
+      if (fl.length) h += '<h2>Lagerfeuer</h2>' + fl.map(function (r) { return '<div class="card"><div class="l"><h3>' + nm(r[0]) + '</h3>' + orig(r[0]) + '</div><div class="ing">aus ' + ing(r[1]) + '</div>' + fxline(r[0]) + '</div>'; }).join('');
     }
     if (f === 'Alle' || f.indexOf('Koch') === 0) {
       var pl = POT.filter(function (r) { return okR(r[0], r[2]); });
       if (pl.length) h += '<h2>Kochtopf / Küche</h2>' + pl.map(function (r) { return recipe(r[0], r[1], r[2]); }).join('');
     }
-    return h + '<div class="note">Effektwerte stehen nicht im Wiki-Rezeptindex. Generische Zutaten: Vegetable, Meat, Fish, Egg, Seaweed, Mushroom, Ration Ingredient.</div>' + dehint();
+    return h + '<div class="note">Effekte stehen unter jedem Gericht, die komplette Liste unter „Essen". Generische Zutaten: Vegetable, Meat, Fish, Egg, Seaweed, Mushroom, Ration Ingredient.</div>' + dehint();
   }
   if (s === 1) {
     var oa = ['Alle', 'Grundspiel', 'Soroboreans', 'Three Brothers'], fa = curF('al', oa);
     var list = ALCH.filter(function (r) { return (fa === 'Alle' || (fa === 'Grundspiel' && !r[3]) || (fa === 'Soroboreans' && r[3] === 'S') || (fa === 'Three Brothers' && r[3] === 'TB')) && okR(r[0], r[2]); });
     return field + chips('al', oa) + (list.length ? list.map(function (r) { return recipe(r[0], r[1], r[2], r[3]); }).join('') : '<div class="note">Keine Treffer.</div>') + '<div class="note">Alchemy Kit über Lagerfeuer nötig. Fehlversuch zerstört die Zutaten.</div>' + dehint();
+  }
+  if (s === 3) {
+    var oe = ['Alle', 'Essen', 'Getränke', 'Mit Effekt'], fe = curF('fo', oe);
+    var el = FOODL.filter(function (r) {
+      var drink = r[1] && !r[2];
+      if (fe === 'Essen' && drink) return false; if (fe === 'Getränke' && !drink) return false; if (fe === 'Mit Effekt' && !r[4]) return false;
+      return !q || match(q, r[0] + ' ' + de(r[0]) + ' ' + r[4]);
+    });
+    return '<input class="field" id="rq" type="search" placeholder="Essen oder Effekt suchen, z. B. Heilung, Rage, Hitzeschutz" autocomplete="off" value="' + esc(ST.rq) + '">' + chips('fo', oe) +
+      '<p class="mut">' + el.length + ' von ' + FOODL.length + '</p>' +
+      el.map(function (r) { return '<div class="card"><div class="l"><h3>' + nm(r[0]) + '</h3>' + orig(r[0]) + '</div>' + fxline(r[0]) + '</div>'; }).join('') +
+      '<div class="note"><b>Lesen:</b> Hunger und Durst in Prozent der Leiste, „hält" = Haltbarkeit. Effekte und Zahlen stammen aus dem Wiki. Die Namen der Boons (Rage, Speed Up, Barrier, Stealth Up …) stehen englisch, weil ich die deutschen Spielbegriffe nicht belegen konnte. Eigene Effekte von Gaberry Wine, Healing Water und Sparkling Water sind im Wiki nicht beschrieben.</div>' + dehint();
   }
   var ob = ['Alle', 'Allgemein', 'Waffen'], fb = curF('ba', ob);
   var idx = CRAFT.findIndex(function (r) { return r[0] === 'Assassin Claymore'; });
@@ -530,6 +549,7 @@ function searchIndex(q) {
     if (match(q, title + ' ' + de(title) + ' ' + sub + ' ' + (key || ''))) out.push({ kind: kind, title: has(title) ? DE[title] : title, sub: sub, t: t, s: s, r: r });
   };
   FIRE.forEach(function (r) { add('Kochen', r[0], r[1], 'rezepte', 0, ing(r[1]).replace(/<[^>]+>/g, '')); });
+  FOODL.forEach(function (r) { add('Essen', r[0], r[4] || 'keine Effekte', 'rezepte', 3, ''); });
   POT.forEach(function (r) { add('Kochen', r[0], r[2], 'rezepte', 0, r[2].split(', ').map(de).join(' ')); });
   ALCH.forEach(function (r) { add('Alchemie', r[0], r[2], 'rezepte', 1, r[2].split(', ').map(de).join(' ')); });
   CRAFT.forEach(function (r) { add('Basteln', r[0], r[2], 'rezepte', 2, r[2].split(', ').map(de).join(' ')); });
