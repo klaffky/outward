@@ -7,6 +7,13 @@ var parse = function (t, n) { return t.split('\n').map(function (l) { return l.s
 
 var FIRE = parse(D.fire, 2), POT = parse(D.pot, 3), ALCH = parse(D.alch, 4), CRAFT = parse(D.craft, 3);
 var PACKS = parse(D.packs, 4), BOSS = parse(D.bosses, 3);
+var FUNDL = window.FUND ? parse(window.FUND, 4) : [], FUNDM = {};
+FUNDL.forEach(function (r) { FUNDM[r[0]] = r; });
+function fundline(name) {
+  var r = FUNDM[name]; if (!r) return '';
+  var row = function (l, t) { return t ? '<div><span class="fl">' + l + '</span>' + esc(t) + '</div>' : ''; };
+  return '<div class="fd">' + row('Händler', r[1]) + row('Drops', r[2]) + row('Sammeln', r[3]) + '</div>';
+}
 var FOODL = window.FOOD ? parse(window.FOOD, 5) : [], FOODM = {};
 FOODL.forEach(function (r) { FOODM[r[0]] = r; });
 function fxline(name) {
@@ -225,7 +232,7 @@ function mqView() {
 var TABS = [
   { k: 'start', l: 'Start', subs: [] },
   { k: 'runen', l: 'Runen', subs: ['Zauber', 'Training', 'Skills', 'Regeln'] },
-  { k: 'rezepte', l: 'Rezepte', subs: ['Kochen', 'Alchemie', 'Basteln', 'Essen'] },
+  { k: 'rezepte', l: 'Rezepte', subs: ['Kochen', 'Alchemie', 'Basteln', 'Essen', 'Fundorte'] },
   { k: 'welt', l: 'Welt', subs: ['Karte', 'Wiki-Bilder', 'Städte', 'Missionen'] },
   { k: 'mehr', l: 'Mehr', subs: ['Checkliste', 'Skills', 'Rucksäcke', 'Bosse', 'Wissen'] }
 ];
@@ -365,8 +372,15 @@ V.rezepte = function () {
     });
     return '<input class="field" id="rq" type="search" placeholder="Essen oder Effekt suchen, z. B. Heilung, Rage, Hitzeschutz" autocomplete="off" value="' + esc(ST.rq) + '">' + chips('fo', oe) +
       '<p class="mut">' + el.length + ' von ' + FOODL.length + '</p>' +
-      el.map(function (r) { return '<div class="card"><div class="l"><h3>' + nm(r[0]) + '</h3>' + orig(r[0]) + '</div>' + fxline(r[0]) + '</div>'; }).join('') +
+      el.map(function (r) { return '<div class="card"><div class="l"><h3>' + nm(r[0]) + '</h3>' + orig(r[0]) + '</div>' + fxline(r[0]) + fundline(r[0]) + '</div>'; }).join('') +
       '<div class="note"><b>Lesen:</b> Hunger und Durst in Prozent der Leiste, „hält" = Haltbarkeit. Effekte und Zahlen stammen aus dem Wiki. Die Namen der Boons (Rage, Speed Up, Barrier, Stealth Up …) stehen englisch, weil ich die deutschen Spielbegriffe nicht belegen konnte. Eigene Effekte von Gaberry Wine, Healing Water und Sparkling Water sind im Wiki nicht beschrieben.</div>' + dehint();
+  }
+  if (s === 4) {
+    var fl2 = FUNDL.filter(function (r) { return !q || match(q, r[0] + ' ' + de(r[0]) + ' ' + r[1] + ' ' + r[2] + ' ' + r[3]); });
+    return '<input class="field" id="rq" type="search" placeholder="Zutat, Händler, Gegner oder Ort suchen" autocomplete="off" value="' + esc(ST.rq) + '">' +
+      '<p class="mut">' + fl2.length + ' von ' + FUNDL.length + ' Zutaten mit Fundorten</p>' +
+      fl2.map(function (r) { return '<div class="card"><div class="l"><h3>' + nm(r[0]) + '</h3>' + orig(r[0]) + '</div>' + fundline(r[0]) + '</div>'; }).join('') +
+      '<div class="note"><b>Stand:</b> Das sind die wichtigsten Zutaten für Kochen, Alchemie und Basteln. Waffen, Rüstungen und weitere Zutaten folgen etappenweise. Ortsnamen und Händlernamen stehen englisch. Fast jede Zutat steckt außerdem in vielen Truhen und Leichen, das steht nicht extra dabei.</div>' + dehint();
   }
   var ob = ['Alle', 'Allgemein', 'Waffen'], fb = curF('ba', ob);
   var idx = CRAFT.findIndex(function (r) { return r[0] === 'Assassin Claymore'; });
@@ -549,6 +563,7 @@ function searchIndex(q) {
     if (match(q, title + ' ' + de(title) + ' ' + sub + ' ' + (key || ''))) out.push({ kind: kind, title: has(title) ? DE[title] : title, sub: sub, t: t, s: s, r: r });
   };
   FIRE.forEach(function (r) { add('Kochen', r[0], r[1], 'rezepte', 0, ing(r[1]).replace(/<[^>]+>/g, '')); });
+  FUNDL.forEach(function (r) { add('Fundort', r[0], r[1].slice(0, 90), 'rezepte', 4, r[1] + ' ' + r[2] + ' ' + r[3]); });
   FOODL.forEach(function (r) { add('Essen', r[0], r[4] || 'keine Effekte', 'rezepte', 3, ''); });
   POT.forEach(function (r) { add('Kochen', r[0], r[2], 'rezepte', 0, r[2].split(', ').map(de).join(' ')); });
   ALCH.forEach(function (r) { add('Alchemie', r[0], r[2], 'rezepte', 1, r[2].split(', ').map(de).join(' ')); });
