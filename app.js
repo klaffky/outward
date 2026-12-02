@@ -123,7 +123,7 @@ var TABS = [
   { k: 'start', l: 'Start', subs: [] },
   { k: 'runen', l: 'Runen', subs: ['Zauber', 'Training', 'Skills', 'Regeln'] },
   { k: 'rezepte', l: 'Rezepte', subs: ['Kochen', 'Alchemie', 'Basteln'] },
-  { k: 'welt', l: 'Welt', subs: ['Karten', 'Städte', 'Quests'] },
+  { k: 'welt', l: 'Welt', subs: ['Interaktiv', 'Karten', 'Städte', 'Quests'] },
   { k: 'mehr', l: 'Mehr', subs: ['Checkliste', 'Skills', 'Rucksäcke', 'Bosse', 'Wissen'] }
 ];
 var ICON = {
@@ -163,7 +163,7 @@ V.start = function () {
     '<button class="tile" data-act="go" data-t="mehr" data-s="0"><b>' + cp + '%</b><span>Checkliste erledigt</span></button>' +
     '<button class="tile" data-act="go" data-t="rezepte"><b>' + (cnt(FIRE) + cnt(POT) + cnt(ALCH) + cnt(CRAFT)) + '</b><span>Rezepte</span></button>' +
     '<button class="tile" data-act="go" data-t="welt"><b>' + MAPS.length + '</b><span>Karten &amp; ' + Object.keys(D.towns).length + ' Städte</span></button>' +
-    '<button class="tile" data-act="go" data-t="welt" data-s="2"><b>' + quests + '</b><span>Quests</span></button>' +
+    '<button class="tile" data-act="go" data-t="welt" data-s="3"><b>' + quests + '</b><span>Quests</span></button>' +
     '<button class="tile" data-act="go" data-t="mehr" data-s="3"><b>' + BOSS.length + '</b><span>Bosse</span></button>' +
     '</div>' +
     '<h2>Schnell-Tipps</h2><div class="card"><ul class="pl">' +
@@ -264,6 +264,9 @@ function dehint() { return '<p class="mut" style="text-align:center">Deutsch bel
 V.welt = function () {
   var s = ST.sub.welt;
   if (s === 0) {
+    return '<p class="lead">Interaktive Karte von tk-master, eingebettet. Zoomen und Verschieben mit zwei Fingern. Sie braucht Internet.</p><div class="card" style="padding:6px"><iframe class="mapframe" title="Outward Interactive Map" src="https://tk-master.github.io/OutwardInteractiveMap/" loading="lazy" allowfullscreen></iframe></div><div class="links"><a href="https://tk-master.github.io/OutwardInteractiveMap/" target="_blank" rel="noopener">Karte im Vollbild öffnen</a></div><div class="note">Falls die Karte hier leer bleibt, öffne sie über den Link. Die Wiki-Karten findest du unter „Karten“.</div>';
+  }
+  if (s === 1) {
     var h = '<p class="lead">Die Bilder kommen live aus dem Outward-Wiki (Internet nötig). Tippe ein Bild, um es groß zu öffnen.</p>';
     h += MAPS.map(function (m) {
       return '<div class="card"><h3>' + esc(m[0]) + '</h3><a href="' + fp(m[1][0]) + '" target="_blank" rel="noopener"><img class="mapimg" loading="lazy" alt="' + esc(m[0]) + '" src="' + fp(m[1][0]) + '"' + (m[1][1] ? ' data-alt="' + fp(m[1][1]) + '"' : '') + '></a><div class="links"><a href="' + W + '/wiki/' + m[2] + '" target="_blank" rel="noopener">Ortsseite im Wiki</a></div></div>';
@@ -271,7 +274,7 @@ V.welt = function () {
     h += '<h2>Regionen</h2><div class="tw"><table><tr><th>Region</th><th>Stadt</th><th>Info</th></tr>' + D.regions.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>'; }).join('') + '</table></div>';
     return h;
   }
-  if (s === 1) {
+  if (s === 2) {
     var towns = Object.keys(D.towns), t = ST.f.ort && D.towns[ST.f.ort] ? ST.f.ort : towns[0];
     var c = D.towns[t], L = { merchants: 'Händler', smith: 'Schmied', teachers: 'Lehrer', trainers: 'Trainer', inn: 'Gasthaus', house: 'Haus / Lager', quests: 'Quests', poi: 'Besonderes' };
     var out = chips('ort', towns) + '<div class="card"><h3>' + esc(t) + ' <span class="mut">' + esc(c.region) + '</span></h3><div class="links"><a href="' + W + '/wiki/' + (TOWNLINK[t] || t) + '" target="_blank" rel="noopener">Stadtseite im Wiki</a></div>';
@@ -323,10 +326,10 @@ function searchIndex(q) {
   POT.forEach(function (r) { add('Kochen', r[0], r[2], 'rezepte', 0, r[2].split(', ').map(de).join(' ')); });
   ALCH.forEach(function (r) { add('Alchemie', r[0], r[2], 'rezepte', 1, r[2].split(', ').map(de).join(' ')); });
   CRAFT.forEach(function (r) { add('Basteln', r[0], r[2], 'rezepte', 2, r[2].split(', ').map(de).join(' ')); });
-  Object.keys(D.towns).forEach(function (t) { add('Stadt', t, Object.keys(D.towns[t]).map(function (k) { return D.towns[t][k]; }).join(' · '), 'welt', 1); });
-  D.places.forEach(function (p) { add('Ort', p[0], p[2], 'welt', 1); });
-  MAPS.forEach(function (m) { add('Karte', m[0], 'Karte', 'welt', 0); });
-  Object.keys(D.quests).forEach(function (g) { D.quests[g].forEach(function (x) { add('Quest', x[0], x[1] || '', 'welt', 2); }); });
+  Object.keys(D.towns).forEach(function (t) { add('Stadt', t, Object.keys(D.towns[t]).map(function (k) { return D.towns[t][k]; }).join(' · '), 'welt', 2); });
+  D.places.forEach(function (p) { add('Ort', p[0], p[2], 'welt', 2); });
+  MAPS.forEach(function (m) { add('Karte', m[0], 'Karte', 'welt', 1); });
+  Object.keys(D.quests).forEach(function (g) { D.quests[g].forEach(function (x) { add('Quest', x[0], x[1] || '', 'welt', 3); }); });
   D.trainerSkills.forEach(function (t) { add('Skill', t[1], t[0] + ' · ' + t[2], 'mehr', 1); });
   D.trees.forEach(function (t) { add('Skill', t[0], t[1] + ' · ' + t[2], 'mehr', 1); });
   PACKS.forEach(function (p) { add('Rucksack', p[0], p[3], 'mehr', 2); });
