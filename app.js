@@ -385,7 +385,7 @@ V.rezepte = function () {
   var ob = ['Alle', 'Allgemein', 'Waffen'], fb = curF('ba', ob);
   var idx = CRAFT.findIndex(function (r) { return r[0] === 'Assassin Claymore'; });
   var cl = CRAFT.map(function (r, i) { return [r, i < idx ? 'Allgemein' : 'Waffen']; }).filter(function (x) { return (fb === 'Alle' || x[1] === fb) && okR(x[0][0], x[0][2]); });
-  return field + chips('ba', ob) + (cl.length ? cl.map(function (x) { return recipe(x[0][0], x[0][1], x[0][2]); }).join('') : '<div class="note">Keine Treffer.</div>') + '<div class="note">Ohne Station im Überlebensmenü. Die Waffenliste im Wiki ist sehr lang, hier steht der erste Teil bis „Ghost Parallel".</div>' + dehint();
+  return field + chips('ba', ob) + (cl.length ? cl.map(function (x) { return recipe(x[0][0], x[0][1], x[0][2]).replace(/<\/div><\/div>$/, '</div>' + fundline(x[0][0]) + '</div>'); }).join('') : '<div class="note">Keine Treffer.</div>') + '<div class="note">Ohne Station im Überlebensmenü. Die Waffenliste im Wiki ist sehr lang, hier steht der erste Teil bis „Ghost Parallel".</div>' + dehint();
 };
 function dehint() { return '<p class="mut" style="text-align:center">Deutsch belegt: ' + NAMES_DE + ' von ' + NAMES_TOTAL + ' Namen. <span class="en">Gestrichelt</span> = noch englisch.</p>'; }
 
