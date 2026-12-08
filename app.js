@@ -138,6 +138,11 @@ var CL = [
     { id: 'e3', x: 'Vor dem Winter die erste Region verlassen' },
     { id: 'e4', x: 'Monsoon erst mit Rüstung, Heilung und Skills', s: 'Schwierigkeitssprung.' },
     { id: 'e5', x: 'Gold Lich Set als Ziel für später', s: 'Etwa 60 bis 70 % weniger Manakosten, Bosskampf am Thron.' }
+  ] },
+  { t: 'Wunschwaffen', p: 'Später', items: [
+    { id: 'w1', x: 'Worldedge Greataxe: Tyrant of the Hive besiegen', s: 'Droppt sie zu 100 %. 24,5 Physisch + 24,5 Verfall, Impact 48, Tempo 1,1, Ausdauer 6,7, Haltbarkeit 525.' },
+    { id: 'w2', x: 'Tsar Claymore: Plague Doctor in der Dark Ziggurat besiegen', s: 'Wird nach dem Kampf von ihm hergestellt. Höchster physischer Schaden aller Zweihandschwerter, aber das langsamste Tempo (0,8), unendliche Haltbarkeit, Gewicht 9.' },
+    { id: 'w3', x: 'Tsar Claymore: Zutaten sammeln', s: 'Laut Guide 2× Tsar Stone, 1× Palladium Scrap, 1× Hackmanite. Rezept nicht gegen das Spiel geprüft.' }
   ] }
 ];
 var CL_TOTAL = CL.reduce(function (a, s) { return a + s.items.length; }, 0);
