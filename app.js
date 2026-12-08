@@ -163,6 +163,7 @@ var MAPS = [
   ['Reise: Enmerkar Forest → Hallowed Marsh', ['Tex_men_longTravel_BergMonsoon.png'], 'Enmerkar_Forest'],
   ['Reise: Enmerkar Forest → Abrassar', ['Tex_men_longTravel_BergLevant.png'], 'Enmerkar_Forest']
 ];
+var TOWNIMG = { 'Harmattan (DLC)': 'img/stadt-harmattan.jpg' };
 var TOWNLINK = { Cierzo: 'Cierzo', Berg: 'Berg', Levant: 'Levant', Monsoon: 'Monsoon', 'Harmattan (DLC)': 'Harmattan', 'New Sirocco (DLC)': 'New_Sirocco' };
 var fp = function (f) { return W + '/wiki/Special:FilePath/' + encodeURIComponent(f); };
 
@@ -447,6 +448,7 @@ V.welt = function () {
     var towns = Object.keys(D.towns), t = ST.f.ort && D.towns[ST.f.ort] ? ST.f.ort : towns[0];
     var c = D.towns[t], L = { merchants: 'Händler', smith: 'Schmied', teachers: 'Lehrer', trainers: 'Trainer', inn: 'Gasthaus', house: 'Haus / Lager', quests: 'Quests', poi: 'Besonderes' };
     var out = chips('ort', towns) + '<div class="card"><h3>' + esc(t) + ' <span class="mut">' + esc(c.region) + '</span></h3><div class="links"><a href="' + W + '/wiki/' + (TOWNLINK[t] || t) + '" target="_blank" rel="noopener">Stadtseite im Wiki</a></div>';
+    if (TOWNIMG[t]) out += '<a href="' + TOWNIMG[t] + '" target="_blank" rel="noopener"><img class="cmap" src="' + TOWNIMG[t] + '" alt="Stadtkarte ' + esc(t) + '" loading="lazy"></a><div class="mut" style="font-size:12.5px;margin:4px 0 8px">Spielkarte (Screenshot von dir). Tippen zum Vergrößern.</div>';
     Object.keys(L).forEach(function (k) { if (c[k]) out += '<div class="row"><b>' + L[k] + '</b><div class="mut">' + esc(c[k]) + '</div></div>'; });
     out += '</div><h2>Orte in Chersonese</h2>' + D.places.map(function (p) { return '<div class="card"><h3>' + esc(p[0]) + '</h3><div class="sub">' + esc(p[2]) + '</div></div>'; }).join('');
     return out;
