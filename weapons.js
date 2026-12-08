@@ -284,4 +284,34 @@ Tower Shield|18 Phys.|56|-|-|-|-|-|250|9.0|16% Impact-Resistenz
 Tsar Shield|41 Phys.|66|-|-|-|-|-|∞|10.0|22% Impact-Resistenz
 Vigilante Shield|35 Phys.|55|4|-|-|-|-|260|5.0|21% Impact-Resistenz
 Wolf Shield|41 Phys.|44|-|-|-|-|-|400|8.0|Crippled; 18% Impact-Resistenz
-Zhorn's Demon Shield|48 Phys.|60|-|-|-|-|-|325|6.0|20% Impact-Resistenz`;
+Zhorn's Demon Shield|48 Phys.|60|-|-|-|-|-|325|6.0|20% Impact-Resistenz
+#Zweihandschwert
+Assassin Claymore|24 Phys. + 8 Verfall|33|-|-|6.6|1.0|-|200|4.0|Slow Down, Bleeding
+Astral Claymore|36 Phys. + 9 Frost|15|-|-|7.7|1.2|7% Blitz, 7% Verfall|375|6.0|Haunted (33%), Scorched (33%)
+Chalcedony Claymore|19.5 Phys. + 19.5 Frost|35|-|-|6.875|1.0|-|325|6.0|Slow Down (33%)
+Fang Greatsword|28|30|-|-|6.3|1.1|-|225|4.0|Bleeding (45%)
+Gep's Longblade|25 Phys.|34|-|-|7.7|1.2|-|300|6.0|Ätherexplosion 25 Äther pro Treffer; -30% Äther-Resistenz
+Ghost Parallel|26 Phys. + 26 Äther|34|-|-|7.7|1.2|-|400|7.0|Aetherbomb (40%); -15% Physische Resistenz
+#Zweihandstreitkolben
+Chalcedony Hammer|19 Phys. + 19 Frost|43|-|-|6.875|1.0|-|325|7.0|Slow Down (33%)
+Challenger Greathammer|65 Phys.|65|-|-|7.7|1.0|-|600|7.0|Rage (45%), Discipline (45%)
+Fang Greatclub|27|35|-|-|6.3|1.1|-|300|5.0|Bleeding (45%)
+Galvanic Greatmace|49 Phys.|51|-|-|7.425|1.0|-|375|7.0|Pain (45%)
+#Pistole
+Astral Pistol|72 Phys. + 18 Verfall|10|-|-|-|1.0|7% Äther, 7% Blitz|200|1.0|Scorched (66%), Chill (66%)
+Bone Pistol|32 Phys. + 32 Äther|50|-|-|-|1.0|-|150|1.0|Haunted (100%)
+Cage Pistol|90 Phys.|75|-|-|-|1.0|-|250|1.0|Weaken (90%), Sapped (100%)
+Chalcedony Pistol|68.4 Phys. + 21.6 Frost|60|-|-|-|1.0|-|150|1.0|Slow Down (33%)
+Galvanic Pistol|81 Phys.|65|-|-|-|1.0|-|200|1.0|Pain (90%)
+#Chakram
+Astral Chakram|30.4 Phys. + 7.6 Feuer|10|-|-|-|1.0|7% Äther, 7% Frost|250|1.0|Doomed (33%), Curse (33%)
+Chalcedony Chakram|24.5 Phys. + 10.5 Frost|27|-|-|-|1.0|-|250|1.0|Slow Down (33%)
+#Fäuste
+Astral Knuckles|26.4 Phys. + 6.6 Verfall|11|-|-|2.8|1.2|7% Frost, 7% Blitz|325|2.0|Scorched, Haunted
+Chalcedony Knuckles|14 Phys. + 14 Frost|15|-|-|2.5|1.0|-|325|3.0|Slow Down (33%)
+Cloth Knuckles|12 Phys.|9|-|-|2.0|1.0|-|250|0.5|-
+Fang Knuckles|20 Phys.|13|-|-|2.3|1.1|-|175|1.0|Bleeding (22.5%)
+Galvanic Fists|30 Phys.|18|-|-|2.7|1.0|-|350|3.0|Pain (22.5%)
+#Stab
+Astral Staff|20 Phys. + 20 Feuer|15|-|-|7.0|1.2|14% Äther|250|4.0|Doomed (33%)
+Frostburn Staff|40 Phys.|40|-|-|6.875|1.1|20% Feuer, 20% Frost|250|6.0|-`;

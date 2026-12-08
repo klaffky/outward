@@ -417,7 +417,7 @@ V.rezepte = function () {
     return '<input class="field" id="rq" type="search" placeholder="Waffe oder Effekt suchen" autocomplete="off" value="' + esc(ST.rq) + '">' + chips('wt', types) +
       '<p class="mut">' + wl.length + ' von ' + WL.length + ' Waffen und Schilden</p>' +
       wl.map(function (o) { return '<div class="card"><details class="st w"><summary><span class="l"><h3>' + nm(o.n) + '<span class="tag">' + esc(o.t) + '</span></h3>' + orig(o.n) + '</span><span class="sm">' + esc(o.dmg) + ' · Impact ' + esc(o.imp) + '</span></summary><div class="fd">' + statRows(o) + '</div>' + fundline(o.n) + '</details></div>'; }).join('') +
-      '<div class="note"><b>Stand:</b> Einhand-, Streitkolben-, Axt-, Speer-, Hellebarden-, Dolch-, Bogen- und Schildwerte. Zweihandschwerter, -äxte und -streitkolben sind nur teilweise drin, Pistolen, Chakrams, Fäuste und Rüstungen folgen. Schadensarten und Effekte stehen wie im Wiki.</div>' + dehint();
+      '<div class="note"><b>Stand:</b> Einhand-, Streitkolben-, Axt-, Speer-, Hellebarden-, Dolch-, Bogen- und Schildwerte. Zweihandschwerter, -äxte und -streitkolben sind nur teilweise drin. Pistolen, Chakrams, Fäuste und Stäbe gibt es nur für die herstellbaren Waffen. Rüstungen folgen. Schadensarten und Effekte stehen wie im Wiki.</div>' + dehint();
   }
   var ob = ['Alle', 'Allgemein', 'Waffen'], fb = curF('ba', ob);
   var idx = CRAFT.findIndex(function (r) { return r[0] === 'Assassin Claymore'; });
