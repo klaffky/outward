@@ -154,6 +154,7 @@ window.DE = {
   "Rage Potion": "Zorntrank",
   "Lightning Varnish": "Blitzfirnis",
   "Frost Varnish": "Eisfirnis",
+  "Spiritual Varnish": "Geisterfirnis",
   "Ethereal Varnish": "Geisterfirnis",
   "Frost Rag": "Eislappen",
   "Admiral Incense": "Admiralsweihrauch",
