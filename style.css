@@ -176,3 +176,6 @@ body{overflow-x:hidden}
 
 .rsw{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rs{font-size:12.5px;background:rgba(255,255,255,.06);border-radius:8px;padding:3px 8px}.rs i{font-style:normal;color:var(--mut);margin-right:5px}.rs.neg{background:rgba(220,90,70,.25)}.rs.hi{background:rgba(110,140,200,.22)}
 .cmap{width:100%;height:auto;border-radius:10px;display:block;margin-top:10px}
+
+.mk.ziel{border-color:var(--gold);box-shadow:0 0 0 3px rgba(227,179,96,.45),0 0 14px rgba(227,179,96,.9)}
+.zielnote{margin-top:8px;padding:8px 10px;border-left:3px solid var(--gold);background:rgba(227,179,96,.1);border-radius:6px;font-size:13.5px;line-height:1.4}.zielnote b{color:var(--gold);margin-right:6px}

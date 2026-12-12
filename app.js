@@ -210,6 +210,17 @@ var PINS = load(PINK, {});
 var PINTYPES = ['Kiste', 'Händler', 'Ort', 'Notiz'];
 var VIEW = {};
 var TYPEL = { city: 'Stadt', pylon: 'Vigil Pylon', poi: 'Ort', exit: 'Ausgang' };
+/* Build-Ziele (Stand 12.12.2026): leuchten gold auf der Karte. Quelle: outward.wiki.gg. */
+var ZIEL = {
+  'Cierzo': 'Start: Rissa, Yzan (Nordost-Strand), Oliele, dann wieder Rissa (Looking to the Future). Blue-Chamber-Angebot ablehnen. Loud-Hammer: Iron Spear (25 Silber), Iron Scrap und Kugeln (je 3 Silber).',
+  'Levant': 'Yzan (Nordwest-Viertel): beitreten. Cyrene-Aufgabe oder Baron Montgomery (200 Silber), dann Königin Calixa im Palast. Danach 3 Tage warten. Jaimon: Mercenary-Skills. Orsten und Tokuga: Cannon Pistol (200 Silber). Tamara: Gold-Lich Mechanism und Crystal Powder.',
+  'Berg': 'Tending the Flame: Cyrene in der Blue Chamber, bei Kapros Option 2. Quikiza: Black Plate Helm. Caravaneer: Large Emerald (80 Silber), nötig für Zhorns Rucksack.',
+  "Royal Manticore's Lair": "Zhorn's Hunting Backpack. Höhle unmarkiert, westlich vom Cabal of Wind Temple. In der ersten Kaverne links die Kante runterspringen. Hinter einer Large-Emerald-Tür (80 Silber beim Caravaneer). Kein Pflichtboss, die Royal Manticore streift draußen umher.",
+  'Bandit Camp (Burnt Outpost)': 'Tending the Flame: Banditen töten, dann Rissa und Kirouac, zurück zu Cyrene.',
+  'Monsoon': 'Mouths to Feed: Laine Aberforth (5 Marshmelon + 1 Phytosaur Horn, 12 Stunden warten), dann Caravaneer. Galira: Warrior-Monk-Skills.',
+  'Spire of Light': 'Mouths to Feed: Barriere-Hebel kippen, Tafel holen (Light Mender kann man überspringen). Hier liegt die Legacy-Kiste der Marsch.',
+  'Harmattan City': 'Ella Lockwell: Hex-Mage-Skills. Cera Carillion: Marble Spear. Bradley Auteil: Black Plate Helm. Felix Jimson: Dancer-Kleidung.'
+};
 var regOf = function (k) { return REG.filter(function (r) { return r.k === k; })[0]; };
 
 
@@ -467,7 +478,7 @@ function mapView() {
   var R = regOf(ST.mreg), h = '';
   h += '<div class="chips">' + REG.map(function (r) { return '<button class="chip" data-act="mreg" data-v="' + r.k + '" aria-pressed="' + (r.k === ST.mreg) + '">' + r.n + '</button>'; }).join('') + '</div>';
   h += '<div id="mapbox" class="mapbox"><div id="mapstage" class="mapstage"><img src="' + R.img + '" alt="' + esc(R.n) + '" draggable="false">';
-  if (ST.mk) R.mk.forEach(function (m, i) { h += '<button class="mk t-' + m[1] + (ST.sel && ST.sel.k === 'm' && ST.sel.i === i ? ' on' : '') + '" data-mk="' + i + '" style="left:' + m[2] + '%;top:' + m[3] + '%" aria-label="' + esc(m[0]) + '"></button>'; });
+  if (ST.mk) R.mk.forEach(function (m, i) { h += '<button class="mk t-' + m[1] + (ZIEL[m[0]] ? ' ziel' : '') + (ST.sel && ST.sel.k === 'm' && ST.sel.i === i ? ' on' : '') + '" data-mk="' + i + '" style="left:' + m[2] + '%;top:' + m[3] + '%" aria-label="' + esc(m[0]) + '"></button>'; });
   if (ST.pins) curPins().forEach(function (p, i) { h += '<button class="mk pin p-' + PINTYPES.indexOf(p.t) + (ST.sel && ST.sel.k === 'p' && ST.sel.i === i ? ' on' : '') + '" data-pin="' + i + '" style="left:' + p.x + '%;top:' + p.y + '%" aria-label="' + esc(p.t) + '"></button>'; });
   if (ST.draft) h += '<span class="mk pin draft" style="left:' + ST.draft.x + '%;top:' + ST.draft.y + '%"></span>';
   h += '</div></div>';
@@ -512,6 +523,7 @@ function mapInfo() {
   if (sel && sel.k === 'm') {
     var m = R.mk[sel.i]; if (!m) return '<span class="mut">Tippe auf einen Marker.</span>';
     var out = '<h3>' + esc(m[0]) + '<span class="tag">' + TYPEL[m[1]] + '</span></h3>';
+    if (ZIEL[m[0]]) out += '<div class="zielnote"><b>Build-Ziel</b> ' + esc(ZIEL[m[0]]) + '</div>';
     if (m[1] === 'exit') return out + '<div style="margin-top:10px"><button class="btn gold" data-act="mreg" data-v="' + m[4] + '">Zur Karte ' + esc(regOf(m[4]).n) + '</button></div>';
     var t = m[4] && D.towns[m[4]];
     if (t) {
@@ -522,7 +534,7 @@ function mapInfo() {
     var pl = D.places.filter(function (x) { return m[0].indexOf(x[0]) >= 0; })[0];
     return out + '<div class="sub">' + (pl ? esc(pl[2]) : 'Keine Details in der App. Eigene Notiz? Setze einen Pin daneben.') + '</div>';
   }
-  return '<span class="mut">Tippe auf einen Marker für Infos. Mit „+ Pin setzen“ markierst du eigene Fundorte.</span>';
+  return '<span class="mut">Tippe auf einen Marker für Infos. Gold leuchtende Marker sind Build-Ziele. Mit „+ Pin setzen“ markierst du eigene Fundorte.</span>';
 }
 function initMap() {
   var box = $('#mapbox'), st = $('#mapstage'); if (!box || !st) return;
