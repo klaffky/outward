@@ -163,7 +163,8 @@ var CLU = [
     { id: 'u11', x: 'Orsten oder Tokuga: Cannon Pistol kaufen', g: '-200' },
     { id: 'u12', x: 'Tamara: zweiten Gold-Lich Mechanism kaufen', s: '70 Silber, aber nur mit 36 % Chance im Angebot. Sonst neu laden oder bei Golden Minions (50 %) droppen lassen.', g: '-70' },
     { id: 'u13', x: 'Firefly Powder besorgen', s: 'Fundort habe ich noch nicht geprüft.' },
-    { id: 'u14', x: 'Gold-Lich Spear craften', s: 'Iron Spear, 2 Gold-Lich Mechanism, Firefly Powder. 26 physisch + 14 Blitz, 400 Haltbarkeit. Übergangswaffe bis zum Griigmerk.' }
+    { id: 'u14', x: 'Gold-Lich Spear craften', s: 'Iron Spear, 2 Gold-Lich Mechanism, Firefly Powder. 26 physisch + 14 Blitz, 400 Haltbarkeit. Übergangswaffe bis zum Griigmerk.' },
+    { id: 'u31', x: 'Gold-Lich Spear mit Molepig Sigh verzaubern', s: '+5 flacher Ethereal-Schaden. Pro Waffe nur eine Verzauberung. Rezept, Pedestal, Pillars und Incense verkaufen einige Alchemisten (Fundort noch nicht geprüft). Varnish bleibt zusätzlich möglich, es ersetzt den Waffenschaden nicht.' }
   ] },
   { t: 'Quests, Rucksack, Rüstung', p: 'Dein Build, Etappe 3', items: [
     { id: 'u15', x: 'Tending the Flame', s: 'Cyrene in Levant, dann Cyrene in der Blue Chamber in Berg, bei Kapros Option 2, Burnt Outpost im Süden von Enmerkar (Banditen töten), dann Rissa und Kirouac, zurück zu Cyrene. Danach beginnt der Krieg.' },
