@@ -145,8 +145,83 @@ var CL = [
     { id: 'w3', x: 'Tsar Claymore: Zutaten sammeln', s: 'Laut Guide 2× Tsar Stone, 1× Palladium Scrap, 1× Hackmanite. Rezept nicht gegen das Spiel geprüft.' }
   ] }
 ];
-var CL_TOTAL = CL.reduce(function (a, s) { return a + s.items.length; }, 0);
-var clDone = function () { var n = 0; CL.forEach(function (s) { s.items.forEach(function (i) { if (C[i.id]) n++; }); }); return n; };
+/* ---------- Checkliste: Dein Build (Speer, Pistole, Hex) ---------- */
+var CLU = [
+  { t: 'Cierzo: Start', p: 'Dein Build, Etappe 1', items: [
+    { id: 'u1', x: 'Rissa, Yzan (Nordost-Strand), Oliele, dann wieder Rissa', s: 'Hauptquest "Looking to the Future". Das Blue-Chamber-Angebot ablehnen.' },
+    { id: 'u2', x: 'Loud-Hammer: Iron Spear kaufen', s: 'Wird später zum Gold-Lich Spear verarbeitet.', g: '-25' },
+    { id: 'u3', x: 'Iron Scrap auf Vorrat kaufen', s: 'Je 3 Silber. Das ist die Munition für Shatter Bullet.' },
+    { id: 'u4', x: 'Kugeln für die Pistole kaufen', s: 'Je 3 Silber.' }
+  ] },
+  { t: 'Heroic Kingdom und Levant', p: 'Dein Build, Etappe 2', items: [
+    { id: 'u5', x: 'Von Cierzo über Berg und Enmerkar nach Levant laufen' },
+    { id: 'u6', x: 'Levant: Yzan im Nordwest-Viertel, dem Heroic Kingdom beitreten' },
+    { id: 'u7', x: 'Cyrene-Aufgabe erledigen oder Baron Montgomery bezahlen', s: 'Danach Königin Calixa im Palast Treue schwören.', g: '-200' },
+    { id: 'u8', x: '3 Tage warten', s: 'Dann startet die Questreihe: Tending the Flame, Sand Corsairs, Mouths to Feed, Heroic Peacemaker.' },
+    { id: 'u9', x: 'Jaimon: Shatter Bullet lernen', s: 'Mercenary-Trainer. Braucht Pistole und Iron Scrap. Der Schuss selbst läuft über Fire/Reload (Starter-Skill).', g: '-50' },
+    { id: 'u10', x: 'Jaimon: übrige Mercenary-Skills nach deinem Bild', s: 'Frost Bullet 100, Fast Maintenance 50, Armor Training 100, Swift Foot 500 plus Breakthrough, Marathoner 600. Nur das, was bei dir nicht durchgestrichen ist.' },
+    { id: 'u11', x: 'Orsten oder Tokuga: Cannon Pistol kaufen', g: '-200' },
+    { id: 'u12', x: 'Tamara: zweiten Gold-Lich Mechanism kaufen', s: '70 Silber, aber nur mit 36 % Chance im Angebot. Sonst neu laden oder bei Golden Minions (50 %) droppen lassen.', g: '-70' },
+    { id: 'u13', x: 'Firefly Powder besorgen', s: 'Fundort habe ich noch nicht geprüft.' },
+    { id: 'u14', x: 'Gold-Lich Spear craften', s: 'Iron Spear, 2 Gold-Lich Mechanism, Firefly Powder. 26 physisch + 14 Blitz, 400 Haltbarkeit. Übergangswaffe bis zum Griigmerk.' }
+  ] },
+  { t: 'Quests, Rucksack, Rüstung', p: 'Dein Build, Etappe 3', items: [
+    { id: 'u15', x: 'Tending the Flame', s: 'Cyrene in Levant, dann Cyrene in der Blue Chamber in Berg, bei Kapros Option 2, Burnt Outpost im Süden von Enmerkar (Banditen töten), dann Rissa und Kirouac, zurück zu Cyrene. Danach beginnt der Krieg.' },
+    { id: 'u16', x: 'Large Emerald beim Soroborean Caravaneer kaufen', s: 'Gibt es in Cierzo, Berg, Levant und Monsoon (32 bis 45 %).', g: '-80' },
+    { id: 'u17', x: "Royal Manticore's Lair: Zhorn's Hunting Backpack holen", s: 'Westlich vom Cabal of Wind Temple. In der ersten Kaverne links die Kante runterspringen. RECHTE Tür (Large Emerald). Die linke braucht einen Medium Ruby und führt zur Palladium Vein. Kein Pflichtboss.' },
+    { id: 'u18', x: 'Quikiza in Berg: Black Plate Armor und Boots kaufen', s: 'Rüstung 560, Stiefel 280. Nur 21 % Chance im Angebot. Helm weglassen (+40 % Manakosten). Alternative: Bradley Auteil in Harmattan.', g: '-840' },
+    { id: 'u19', x: 'Sand Corsairs', s: 'Hat Bestechungsoptionen und einen optionalen Kampf gegen Zagis.' },
+    { id: 'u20', x: 'Mouths to Feed', s: 'Calixa, Laine Aberforth in Monsoon (5 Marshmelon, 1 Phytosaur Horn, 12 Stunden warten), Soroborean Caravaneer, Tafel aus dem Spire of Light (Barriere-Hebel kippen, Light Mender überspringen), 300 Silber oder Clayton-Gefallen, zurück zu Calixa. Belohnung: Alchemical Experiment (+15 % Schaden).' }
+  ] },
+  { t: 'Skills in Monsoon und Harmattan', p: 'Dein Build, Etappe 4', items: [
+    { id: 'u21', x: 'Galira in Monsoon: Warrior-Monk-Skills', s: 'Brace, Slow Metabolism, Focus je 50. Steadfast Ascetic 500 plus Breakthrough. Counterstrike und Master of Motion je 600. Nach deinem Bild.' },
+    { id: 'u22', x: 'Ella Lockwell in Harmattan: Hex Mage', s: 'Jinx 50, Torment 100, Nightmares 100, Bloodlust 500 plus Breakthrough.' },
+    { id: 'u23', x: 'Rupture lernen (Harmattan, Ella Lockwell)', s: '600 Silber, braucht Bloodlust. Schließt Blood Sigil aus. 10 Mana, 10 Sekunden Cooldown.', g: '-600' },
+    { id: 'u24', x: 'Heroic Peacemaker abschließen', s: 'Schaltet die Unknown Arenas frei.' }
+  ] },
+  { t: 'Relikte und Griigmerk', p: 'Dein Build, später', items: [
+    { id: 'u25', x: 'Arenen leeren: Berg, Parched Shipwrecks, Conflux Mountain, Giants Village Süd, Cabal of Wind Temple', s: 'Alle Bosse töten, die Kiste gibt 2 von 4 möglichen Relikten. Arenen setzen sich nach 7 Tagen draußen zurück.' },
+    { id: 'u26', x: 'Relikte sammeln', s: 'Calixa 3, Scourge 2, Gep 2, Vendavel 2, Haunted 1, Pearlbird 1, Leyline 1 (insgesamt 12).' },
+    { id: 'u27', x: 'Griigmerk kÄramerk craften', s: "Gep's Generosity, Scourge's Tears, Haunted Memory, Calixa's Relic. Kein Craftingtisch nötig." },
+    { id: 'u28', x: 'Shock Armor craften', s: "Pearlbird's Courage, Scourge's Tears, Calixa's Relic, Vendavel's Hospitality." },
+    { id: 'u29', x: 'Shock Boots craften', s: "Gep's Generosity, Calixa's Relic, Leyline Figment, Vendavel's Hospitality." },
+    { id: 'u30', x: 'Orichalcum-Helm', s: 'Nur über die Legacy-Kiste (Marsch, Spire of Light): Der Vorgängercharakter legt den Black Plate Helm hinein, bevor du den neuen Charakter anlegst. +30 % Manakosten, bei deinem Build verkraftbar.' }
+  ] }
+];
+
+/* ---------- Checkliste: Tank (Freundin) ---------- */
+var CLT = [
+  { t: 'Holy Mission', p: 'Tank, Etappe 1', items: [
+    { id: 't1', x: 'Der Holy Mission beitreten', s: 'Beitritt in Monsoon. Genauen Ablauf habe ich nicht geprüft.' },
+    { id: 't2', x: 'Hauptquest der Holy Mission abschließen', s: 'Nur dadurch bekommt sie das Candle Plate Set.' },
+    { id: 't3', x: 'Truth and Purpose: Streitgespräch mit den Rebel Priests', s: 'Immer Option 3, danach im Kampf besiegen. Gibt das Radiant Wolf Sword (34 Blitz, Tempo 1,0, unzerstörbar). Die Rüstung kann ebenfalls Belohnung sein.' },
+    { id: 't4', x: 'Candle Plate Set: Brust, Stiefel, Helm', s: 'Zusammen Schutz 7, 68 % physisch, 49 % Impact, 60 % Feuer und Blitz, 20 % Korruption. Gewicht 38, Ausdauer +14 %, Tempo -14 %.' }
+  ] },
+  { t: 'Waffe und Rucksack', p: 'Tank, Etappe 2', items: [
+    { id: 't5', x: 'Royal Manticore töten: Starchild Claymore', s: 'Droppt zu 100 %. Zweihänder, 25,5 physisch + 25,5 Blitz, Impact 52, Tempo 1,1, Haltbarkeit 500. Tempo wie die Sinner Claymore.' },
+    { id: 't6', x: 'Large Emerald beim Soroborean Caravaneer kaufen', g: '-80' },
+    { id: 't7', x: "Royal Manticore's Lair: Zhorn's Hunting Backpack", s: 'Rechte Tür mit Large Emerald. Der Manticore streift in der Nähe herum, beides lässt sich auf einer Tour holen.' }
+  ] },
+  { t: 'Skills ohne Schild', p: 'Tank, Etappe 3', items: [
+    { id: 't8', x: 'Galira in Monsoon: Brace', s: 'Blockt einen Angriff, gibt Discipline, stößt Gegner zurück. 200 Sekunden Cooldown.', g: '-50' },
+    { id: 't9', x: 'Galira in Monsoon: Master of Motion, dann Counterstrike', s: 'Counterstrike pariert und schlägt mit 2,5-fachem Schaden zurück. Je 600 Silber. Schließt Flash Onslaught aus.', g: '-1200' },
+    { id: 't10', x: 'Galira: Steadfast Ascetic, Focus, Slow Metabolism', s: 'Steadfast Ascetic 500 plus Breakthrough, Focus und Slow Metabolism je 50.' },
+    { id: 't11', x: 'Cabal Hermit: Shamanic Resonance, Weather Tolerance, Call to Elements' },
+    { id: 't12', x: 'Wild Hunter: Enrage', s: 'Laut einem Axt-Build im Wiki bei Burac in der Cierzo-Region.' },
+    { id: 't13', x: 'Primal Ritualist (DLC, Harmattan): Sacred Fumes, Welkin Ring, Haunting Beat' },
+    { id: 't14', x: 'Jaimon in Levant: Armor Training und Fast Maintenance', s: '100 und 50 Silber.', g: '-150' },
+    { id: 't15', x: 'Breakthroughs prüfen', s: 'Das Wiki nennt Shamanic Resonance, Steadfast Ascetic, Sacred Fumes und Holy Mission. Es gibt nur 3 Punkte, also vor dem Ausgeben nachsehen, ob Holy Mission ein eigener Punkt ist.' },
+    { id: 't16', x: 'Quickslots belegen', s: 'Counterstrike, Brace, Elemental Discharge, Haunting Beat, Welkin Ring, Infuse Light, Blessed, Enrage. Shield Charge, Steady Arm und den Schild lässt sie weg.' }
+  ] },
+  { t: 'Tränke und Buffs', p: 'Tank, vor Bosskämpfen', items: [
+    { id: 't17', x: 'Buffs: Blessed, Focus, Enrage, Mist, Possessed, Cool, Warm' },
+    { id: 't18', x: 'Tränke: Stoneflesh Elixir, Elemental Resistance Potion, Warrior Elixir, Runic Protection, Bolt Varnish' }
+  ] }
+];
+var ALLCL = CL.concat(CLU, CLT);
+var CLSETS = [['Allgemein', CL], ['Dein Build', CLU], ['Tank', CLT]];
+var CL_TOTAL = ALLCL.reduce(function (a, s) { return a + s.items.length; }, 0);
+var clDone = function () { var n = 0; ALLCL.forEach(function (s) { s.items.forEach(function (i) { if (C[i.id]) n++; }); }); return n; };
 
 /* ---------- Karten ---------- */
 var W = 'https://outward.wiki.gg';
@@ -289,7 +364,7 @@ var ICON = {
   welt: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
   mehr: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'
 };
-var ST = { mqdlc: true, mqopen: false, mreg: 'chersonese', mk: true, pins: true, pinMode: false, sel: null, draft: null, imp: false, tab: 'start', sub: { runen: 0, rezepte: 0, welt: 0, mehr: 0 }, f: {}, search: false, q: '', open: {}, rq: '', cur: null, pick: [], locked: false, fb: '' };
+var ST = { cl: 0, mqdlc: true, mqopen: false, mreg: 'chersonese', mk: true, pins: true, pinMode: false, sel: null, draft: null, imp: false, tab: 'start', sub: { runen: 0, rezepte: 0, welt: 0, mehr: 0 }, f: {}, search: false, q: '', open: {}, rq: '', cur: null, pick: [], locked: false, fb: '' };
 
 /* ---------- Bausteine ---------- */
 function chips(key, opts) {
@@ -589,15 +664,19 @@ function initMap() {
 V.mehr = function () {
   var s = ST.sub.mehr;
   if (s === 0) {
-    var n = clDone(), pct = Math.round(n / CL_TOTAL * 100);
-    var h = '<div class="card"><div class="prog"><span><b>' + n + '</b> von ' + CL_TOTAL + ' erledigt</span><b>' + pct + ' %</b></div><div class="bar"><i style="width:' + pct + '%"></i></div></div>';
-    CL.forEach(function (sec) {
+    var SET = CLSETS[ST.cl] || CLSETS[0], LST = SET[1], tot = 0, n = 0;
+    LST.forEach(function (sec) { sec.items.forEach(function (i) { tot++; if (C[i.id]) n++; }); });
+    var pct = tot ? Math.round(n / tot * 100) : 0;
+    var h = '<div class="chips">' + CLSETS.map(function (x, i) { return '<button class="chip" data-act="cl" data-v="' + i + '" aria-pressed="' + (i === ST.cl) + '">' + esc(x[0]) + '</button>'; }).join('') + '</div>';
+    h += '<div class="card"><div class="prog"><span><b>' + n + '</b> von ' + tot + ' erledigt</span><b>' + pct + ' %</b></div><div class="bar"><i style="width:' + pct + '%"></i></div></div>';
+    LST.forEach(function (sec) {
       h += '<h2>' + esc(sec.t) + ' <span class="mut" style="font:400 13px system-ui">' + esc(sec.p) + '</span></h2><div class="card">';
       sec.items.forEach(function (it) {
         h += '<label class="chk"><input type="checkbox" data-chk="' + it.id + '"' + (C[it.id] ? ' checked' : '') + '><span class="t">' + esc(it.x) + (it.g ? '<span class="g">' + esc(it.g) + ' Silber</span>' : '') + (it.s ? '<small>' + esc(it.s) + '</small>' : '') + '</span></label>';
       });
       h += '</div>';
     });
+    if (ST.cl) return h + '<div class="note">Stand 13.12.2026. Quelle: outward.wiki.gg, teils gespeicherte Abzüge. Preise und Dropchancen im Spiel gegenprüfen. Zahlen mit Silber-Angabe sind Ausgaben.</div><button class="btn" data-act="reset">Haken dieser Liste entfernen</button>';
     return h + '<div class="note">Ohne Fraktion fehlen dir die Belohnungen der Fraktionsquests ab der vierten Hauptquest. Bosse und Nebenquests füllen die Lücke.</div><button class="btn" data-act="reset">Alle Haken entfernen</button>';
   }
   if (s === 1) {
@@ -647,7 +726,7 @@ function searchIndex(q) {
   EL.filter(function (o) { return o.s !== 'Boss'; }).forEach(function (o) { add('Gegner', o.n, o.hp + ' HP · ' + (KL[o.k] || o.k), 'mehr', 5, o.ef + ' ' + o.k); });
   D.know.forEach(function (k) { k[1].forEach(function (x) { add('Wissen', k[0], x, 'mehr', 4); }); });
   SP.forEach(function (s) { add('Zauber', s.n, s.sub, 'runen', 0); });
-  CL.forEach(function (sec) { sec.items.forEach(function (i) { add('Checkliste', i.x, i.s || '', 'mehr', 0); }); });
+  ALLCL.forEach(function (sec) { sec.items.forEach(function (i) { add('Checkliste', i.x, i.s || '', 'mehr', 0); }); });
   return out;
 }
 function searchResults() {
@@ -704,7 +783,8 @@ document.addEventListener('click', function (e) {
   if (a === 'pinexp') { var txt = JSON.stringify(PINS); try { navigator.clipboard.writeText(txt); b.textContent = 'Kopiert'; } catch (x) { b.textContent = 'Kopieren nicht möglich'; } return; }
   if (a === 'pinimp') { ST.imp = !ST.imp; return render(true); }
   if (a === 'pinimpgo') { var ta = $('#pinimpt'); try { var obj = JSON.parse(ta.value); Object.keys(obj).forEach(function (rk) { if (!regOf(rk) || !Array.isArray(obj[rk])) return; obj[rk].forEach(function (p) { if (typeof p.x === 'number' && typeof p.y === 'number' && PINTYPES.indexOf(p.t) >= 0) (PINS[rk] = PINS[rk] || []).push({ x: p.x, y: p.y, t: p.t, n: String(p.n || '').slice(0, 80) }); }); }); save(PINK, PINS); ST.imp = false; } catch (x) { ta.value = ''; ta.placeholder = 'Das war kein gültiger Pin-Text.'; return; } return render(true); }
-  if (a === 'reset') { C = {}; save(CK, C); return render(true); }
+  if (a === 'cl') { ST.cl = +v; return render(true); }
+  if (a === 'reset') { if (ST.cl) { (CLSETS[ST.cl] || CLSETS[0])[1].forEach(function (sec) { sec.items.forEach(function (i) { delete C[i.id]; }); }); } else { CL.forEach(function (sec) { sec.items.forEach(function (i) { delete C[i.id]; }); }); } save(CK, C); return render(true); }
 });
 document.addEventListener('change', function (e) {
   var t = e.target;
